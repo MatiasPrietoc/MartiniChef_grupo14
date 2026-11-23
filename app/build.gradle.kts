@@ -1,7 +1,17 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     jacoco
+}
+
+val propiedadesFirma = Properties()
+val archivoFirma = rootProject.file("keystore.properties")
+
+if (archivoFirma.exists()) {
+    archivoFirma.inputStream().use {
+        propiedadesFirma.load(it)
+    }
 }
 
 android {
@@ -20,12 +30,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("entrega") {
+            if (archivoFirma.exists()) {
+                storeFile = rootProject.file(
+                    propiedadesFirma.getProperty("storeFile")
+                )
+                storePassword = propiedadesFirma.getProperty("storePassword")
+                keyAlias = propiedadesFirma.getProperty("keyAlias")
+                keyPassword = propiedadesFirma.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             enableUnitTestCoverage = false
         }
 
         release {
+            signingConfig = signingConfigs.getByName("entrega")
+
             optimization {
                 enable = false
             }

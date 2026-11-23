@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">LoginScreen.kt</span></div><h1>LoginScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.example.martinichef_grupo14.R
+
+@Composable
+fun LoginScreen(
+    email: String,
+    password: String,
+    error: String?,
+    cargando: Boolean,
+    onEmailChanged: (String) -&gt; Unit,
+    onPasswordChanged: (String) -&gt; Unit,
+    onIngresar: () -&gt; Unit,
+    onRegistro: () -&gt; Unit
+<span class="nc" id="L29">) {</span>
+<span class="nc" id="L30">    Column(</span>
+<span class="nc" id="L31">        modifier = Modifier</span>
+<span class="nc" id="L32">            .fillMaxSize()</span>
+<span class="nc" id="L33">            .safeDrawingPadding()</span>
+<span class="nc" id="L34">            .imePadding()</span>
+<span class="nc" id="L35">            .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L36">            .padding(24.dp),</span>
+<span class="nc" id="L37">        verticalArrangement = Arrangement.Center,</span>
+<span class="nc" id="L38">        horizontalAlignment = Alignment.CenterHorizontally</span>
+    ) {
+<span class="nc" id="L40">        Image(</span>
+<span class="nc" id="L41">            painter = painterResource(R.drawable.martini_chef_logo),</span>
+<span class="nc" id="L42">            contentDescription = &quot;Logo de MartiniChef&quot;,</span>
+<span class="nc" id="L43">            modifier = Modifier.size(160.dp)</span>
+        )
+
+<span class="nc" id="L46">        Spacer(Modifier.height(16.dp))</span>
+
+<span class="nc" id="L48">        Text(</span>
+<span class="nc" id="L49">            text = &quot;Tu cocina empieza aquí&quot;,</span>
+<span class="nc" id="L50">            style = MaterialTheme.typography.headlineMedium,</span>
+<span class="nc" id="L51">            textAlign = TextAlign.Center</span>
+        )
+
+<span class="nc" id="L54">        Spacer(Modifier.height(8.dp))</span>
+
+<span class="nc" id="L56">        Text(</span>
+<span class="nc" id="L57">            text = &quot;Ingresa a tu cuenta y descubre qué preparar hoy.&quot;,</span>
+<span class="nc" id="L58">            style = MaterialTheme.typography.bodyLarge,</span>
+<span class="nc" id="L59">            textAlign = TextAlign.Center,</span>
+<span class="nc" id="L60">            color = MaterialTheme.colorScheme.onSurfaceVariant</span>
+        )
+
+<span class="nc" id="L63">        Spacer(Modifier.height(28.dp))</span>
+
+<span class="nc" id="L65">        OutlinedTextField(</span>
+<span class="nc" id="L66">            value = email,</span>
+<span class="nc" id="L67">            onValueChange = onEmailChanged,</span>
+<span class="nc" id="L68">            label = { Text(&quot;Correo electrónico&quot;) },</span>
+<span class="nc" id="L69">            keyboardOptions = KeyboardOptions(</span>
+<span class="nc" id="L70">                keyboardType = KeyboardType.Email</span>
+            ),
+<span class="nc" id="L72">            singleLine = true,</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">            enabled = !cargando,</span>
+<span class="nc" id="L74">            modifier = Modifier.fillMaxWidth()</span>
+        )
+
+<span class="nc" id="L77">        Spacer(Modifier.height(16.dp))</span>
+
+<span class="nc" id="L79">        OutlinedTextField(</span>
+<span class="nc" id="L80">            value = password,</span>
+<span class="nc" id="L81">            onValueChange = onPasswordChanged,</span>
+<span class="nc" id="L82">            label = { Text(&quot;Contraseña&quot;) },</span>
+<span class="nc" id="L83">            visualTransformation = PasswordVisualTransformation(),</span>
+<span class="nc" id="L84">            keyboardOptions = KeyboardOptions(</span>
+<span class="nc" id="L85">                keyboardType = KeyboardType.Password</span>
+            ),
+<span class="nc" id="L87">            singleLine = true,</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">            enabled = !cargando,</span>
+<span class="nc" id="L89">            modifier = Modifier.fillMaxWidth()</span>
+        )
+
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        error?.let { mensaje -&gt;</span>
+<span class="nc" id="L93">            Spacer(Modifier.height(12.dp))</span>
+
+<span class="nc" id="L95">            Text(</span>
+<span class="nc" id="L96">                text = mensaje,</span>
+<span class="nc" id="L97">                color = MaterialTheme.colorScheme.error,</span>
+<span class="nc" id="L98">                style = MaterialTheme.typography.bodyMedium,</span>
+<span class="nc" id="L99">                modifier = Modifier.fillMaxWidth()</span>
+            )
+<span class="nc" id="L101">        }</span>
+
+<span class="nc" id="L103">        Spacer(Modifier.height(24.dp))</span>
+
+<span class="nc" id="L105">        Button(</span>
+<span class="nc" id="L106">            onClick = onIngresar,</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">            enabled = !cargando,</span>
+<span class="nc" id="L108">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L109">        ) {</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">            if (cargando) {</span>
+<span class="nc" id="L111">                CircularProgressIndicator(</span>
+<span class="nc" id="L112">                    modifier = Modifier.size(18.dp),</span>
+<span class="nc" id="L113">                    strokeWidth = 2.dp,</span>
+<span class="nc" id="L114">                    color = MaterialTheme.colorScheme.onPrimary</span>
+                )
+
+<span class="nc" id="L117">                Spacer(Modifier.width(8.dp))</span>
+            }
+
+<span class="nc bnc" id="L120" title="All 2 branches missed.">            Text(if (cargando) &quot;Ingresando...&quot; else &quot;Entrar a mi cocina&quot;)</span>
+<span class="nc" id="L121">        }</span>
+
+<span class="nc" id="L123">        TextButton(</span>
+<span class="nc" id="L124">            onClick = onRegistro,</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">            enabled = !cargando</span>
+<span class="nc" id="L126">        ) {</span>
+<span class="nc" id="L127">            Text(&quot;Crear mi cuenta&quot;)</span>
+<span class="nc" id="L128">        }</span>
+
+<span class="nc" id="L130">        Spacer(Modifier.height(16.dp))</span>
+
+<span class="nc" id="L132">        Text(</span>
+<span class="nc" id="L133">            text = &quot;Demostración académica · Una cuenta local por dispositivo&quot;,</span>
+<span class="nc" id="L134">            style = MaterialTheme.typography.labelSmall,</span>
+<span class="nc" id="L135">            color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+<span class="nc" id="L136">            textAlign = TextAlign.Center</span>
+        )
+<span class="nc" id="L138">    }</span>
+<span class="nc" id="L139">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

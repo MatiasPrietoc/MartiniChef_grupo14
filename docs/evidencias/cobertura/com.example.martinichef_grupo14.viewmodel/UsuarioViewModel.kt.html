@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuarioViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.viewmodel</a> &gt; <span class="el_source">UsuarioViewModel.kt</span></div><h1>UsuarioViewModel.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.viewmodel
+
+import android.app.Application
+import android.util.Patterns
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.martinichef_grupo14.data.UsuarioDataStore
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.io.IOException
+import java.security.GeneralSecurityException
+
+<span class="fc" id="L17">data class RegistroUiState(</span>
+<span class="fc" id="L18">    val nombre: String = &quot;&quot;,</span>
+<span class="fc" id="L19">    val nombreError: String? = null,</span>
+<span class="fc" id="L20">    val email: String = &quot;&quot;,</span>
+<span class="fc" id="L21">    val emailError: String? = null,</span>
+<span class="fc" id="L22">    val password: String = &quot;&quot;,</span>
+<span class="fc" id="L23">    val passwordError: String? = null,</span>
+<span class="fc" id="L24">    val direccion: String = &quot;&quot;,</span>
+<span class="fc" id="L25">    val direccionError: String? = null,</span>
+<span class="fc" id="L26">    val aceptaTerminos: Boolean = false,</span>
+<span class="fc" id="L27">    val terminosError: String? = null,</span>
+<span class="fc" id="L28">    val esValido: Boolean = false,</span>
+<span class="fc" id="L29">    val guardando: Boolean = false,</span>
+<span class="fc" id="L30">    val errorGuardado: String? = null,</span>
+<span class="fc" id="L31">    val cargandoPerfil: Boolean = true</span>
+<span class="fc" id="L32">)</span>
+
+<span class="pc" id="L34">class UsuarioViewModel @JvmOverloads constructor(</span>
+    application: Application,
+<span class="fc" id="L36">    private val usuarioDataStore: UsuarioDataStore =</span>
+<span class="nc" id="L37">        UsuarioDataStore(application)</span>
+<span class="pc" id="L38">) : AndroidViewModel(application) {</span>
+
+<span class="fc" id="L40">    private val _uiState = MutableStateFlow(RegistroUiState())</span>
+<span class="fc" id="L41">    val uiState: StateFlow&lt;RegistroUiState&gt; = _uiState.asStateFlow()</span>
+
+<span class="fc" id="L43">    init {</span>
+<span class="fc" id="L44">        viewModelScope.launch {</span>
+<span class="fc" id="L45">            try {</span>
+<span class="fc" id="L46">                val perfil = usuarioDataStore.perfilFlow.first()</span>
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">                if (perfil != null) {</span>
+<span class="fc" id="L49">                    _uiState.update {</span>
+<span class="fc" id="L50">                        it.copy(</span>
+<span class="fc" id="L51">                            nombre = perfil.nombre,</span>
+<span class="fc" id="L52">                            email = perfil.email,</span>
+<span class="fc" id="L53">                            direccion = perfil.direccion</span>
+<span class="fc" id="L54">                        )</span>
+                    }
+                }
+<span class="fc" id="L57">            } catch (_: IOException) {</span>
+<span class="fc" id="L58">                _uiState.update {</span>
+<span class="fc" id="L59">                    it.copy(</span>
+<span class="fc" id="L60">                        errorGuardado = &quot;No se pudo recuperar el perfil.&quot;</span>
+<span class="fc" id="L61">                    )</span>
+                }
+            } finally {
+<span class="fc" id="L64">                _uiState.update {</span>
+<span class="fc" id="L65">                    it.copy(cargandoPerfil = false)</span>
+                }
+            }
+<span class="fc" id="L68">        }</span>
+<span class="fc" id="L69">    }</span>
+
+    fun onNombreChanged(nuevoNombre: String) {
+<span class="fc" id="L72">        _uiState.update {</span>
+<span class="fc" id="L73">            it.copy(</span>
+<span class="fc" id="L74">                nombre = nuevoNombre,</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">                nombreError = if (nuevoNombre.isBlank()) {</span>
+<span class="nc" id="L76">                    &quot;El nombre es obligatorio&quot;</span>
+<span class="fc" id="L77">                } else null,</span>
+<span class="fc" id="L78">                esValido = false,</span>
+<span class="fc" id="L79">                errorGuardado = null</span>
+<span class="fc" id="L80">            )</span>
+        }
+<span class="fc" id="L82">    }</span>
+
+    fun onEmailChanged(nuevoEmail: String) {
+<span class="fc" id="L85">        val correo = nuevoEmail.trim()</span>
+
+<span class="fc" id="L87">        _uiState.update {</span>
+<span class="fc" id="L88">            it.copy(</span>
+<span class="fc" id="L89">                email = nuevoEmail,</span>
+<span class="fc" id="L90">                emailError = when {</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">                    correo.isBlank() -&gt; &quot;El correo es obligatorio&quot;</span>
+
+<span class="fc bfc" id="L93" title="All 2 branches covered.">                    !Patterns.EMAIL_ADDRESS.matcher(correo).matches() -&gt;</span>
+<span class="fc" id="L94">                        &quot;Ingresa un correo electrónico válido&quot;</span>
+
+<span class="fc" id="L96">                    else -&gt; null</span>
+                },
+<span class="fc" id="L98">                esValido = false,</span>
+<span class="fc" id="L99">                errorGuardado = null</span>
+<span class="fc" id="L100">            )</span>
+        }
+<span class="fc" id="L102">    }</span>
+
+    fun onPasswordChanged(nuevaPassword: String) {
+<span class="fc" id="L105">        _uiState.update {</span>
+<span class="fc" id="L106">            it.copy(</span>
+<span class="fc" id="L107">                password = nuevaPassword,</span>
+                passwordError = if (
+<span class="pc bpc" id="L109" title="1 of 4 branches missed.">                    nuevaPassword.isBlank() || nuevaPassword.length &lt; 6</span>
+                ) {
+<span class="fc" id="L111">                    &quot;La contraseña debe tener al menos 6 caracteres&quot;</span>
+<span class="fc" id="L112">                } else null,</span>
+<span class="fc" id="L113">                esValido = false,</span>
+<span class="fc" id="L114">                errorGuardado = null</span>
+<span class="fc" id="L115">            )</span>
+        }
+<span class="fc" id="L117">    }</span>
+
+    fun onDireccionChanged(nuevaDireccion: String) {
+<span class="fc" id="L120">        _uiState.update {</span>
+<span class="fc" id="L121">            it.copy(</span>
+<span class="fc" id="L122">                direccion = nuevaDireccion,</span>
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">                direccionError = if (nuevaDireccion.isBlank()) {</span>
+<span class="nc" id="L124">                    &quot;La dirección es obligatoria&quot;</span>
+<span class="fc" id="L125">                } else null,</span>
+<span class="fc" id="L126">                esValido = false,</span>
+<span class="fc" id="L127">                errorGuardado = null</span>
+<span class="fc" id="L128">            )</span>
+        }
+<span class="fc" id="L130">    }</span>
+
+    fun onTerminosChanged(acepta: Boolean) {
+<span class="fc" id="L133">        _uiState.update {</span>
+<span class="fc" id="L134">            it.copy(</span>
+<span class="fc" id="L135">                aceptaTerminos = acepta,</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">                terminosError = if (!acepta) {</span>
+<span class="fc" id="L137">                    &quot;Debes aceptar los términos&quot;</span>
+<span class="fc" id="L138">                } else null,</span>
+<span class="fc" id="L139">                esValido = false,</span>
+<span class="fc" id="L140">                errorGuardado = null</span>
+<span class="fc" id="L141">            )</span>
+        }
+<span class="fc" id="L143">    }</span>
+
+    fun guardarRegistro(onGuardado: () -&gt; Unit) {
+<span class="pc bpc" id="L146" title="2 of 4 branches missed.">        if (_uiState.value.guardando || _uiState.value.cargandoPerfil) {</span>
+<span class="nc" id="L147">            return</span>
+        }
+
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">        if (!validarFormulario()) return</span>
+
+<span class="fc" id="L152">        val datos = _uiState.value</span>
+
+<span class="fc" id="L154">        _uiState.update {</span>
+<span class="fc" id="L155">            it.copy(</span>
+<span class="fc" id="L156">                guardando = true,</span>
+<span class="fc" id="L157">                errorGuardado = null</span>
+<span class="fc" id="L158">            )</span>
+        }
+
+<span class="fc" id="L161">        viewModelScope.launch {</span>
+<span class="fc" id="L162">            try {</span>
+<span class="fc" id="L163">                usuarioDataStore.guardarPerfil(</span>
+<span class="fc" id="L164">                    nombre = datos.nombre,</span>
+<span class="fc" id="L165">                    email = datos.email,</span>
+<span class="fc" id="L166">                    direccion = datos.direccion,</span>
+<span class="fc" id="L167">                    password = datos.password</span>
+                )
+
+<span class="fc" id="L170">                _uiState.update {</span>
+<span class="fc" id="L171">                    it.copy(</span>
+<span class="fc" id="L172">                        nombre = datos.nombre.trim(),</span>
+<span class="fc" id="L173">                        email = datos.email.trim(),</span>
+<span class="fc" id="L174">                        direccion = datos.direccion.trim(),</span>
+<span class="fc" id="L175">                        password = &quot;&quot;,</span>
+<span class="fc" id="L176">                        esValido = true</span>
+<span class="fc" id="L177">                    )</span>
+                }
+
+<span class="fc" id="L180">                onGuardado()</span>
+<span class="fc" id="L181">            } catch (_: IOException) {</span>
+<span class="fc" id="L182">                mostrarErrorGuardado()</span>
+<span class="nc" id="L183">            } catch (_: GeneralSecurityException) {</span>
+<span class="nc" id="L184">                mostrarErrorGuardado()</span>
+            } finally {
+<span class="fc" id="L186">                _uiState.update {</span>
+<span class="fc" id="L187">                    it.copy(guardando = false)</span>
+                }
+            }
+<span class="fc" id="L190">        }</span>
+<span class="fc" id="L191">    }</span>
+
+    private fun mostrarErrorGuardado() {
+<span class="fc" id="L194">        _uiState.update {</span>
+<span class="fc" id="L195">            it.copy(</span>
+<span class="fc" id="L196">                esValido = false,</span>
+<span class="fc" id="L197">                errorGuardado = &quot;No se pudo guardar la cuenta. Intenta nuevamente.&quot;</span>
+<span class="fc" id="L198">            )</span>
+        }
+<span class="fc" id="L200">    }</span>
+
+    fun validarFormulario(): Boolean {
+<span class="fc" id="L203">        val datos = _uiState.value</span>
+
+<span class="fc bfc" id="L205" title="All 2 branches covered.">        val nombreError = if (datos.nombre.isBlank()) {</span>
+<span class="fc" id="L206">            &quot;El nombre es obligatorio&quot;</span>
+<span class="fc" id="L207">        } else null</span>
+
+<span class="fc" id="L209">        val emailError = if (</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">            !Patterns.EMAIL_ADDRESS.matcher(datos.email.trim()).matches()</span>
+        ) {
+<span class="fc" id="L212">            &quot;Correo inválido&quot;</span>
+<span class="fc" id="L213">        } else null</span>
+
+<span class="fc" id="L215">        val passwordError = if (</span>
+<span class="fc bfc" id="L216" title="All 4 branches covered.">            datos.password.isBlank() || datos.password.length &lt; 6</span>
+        ) {
+<span class="fc" id="L218">            &quot;Mínimo 6 caracteres&quot;</span>
+<span class="fc" id="L219">        } else null</span>
+
+<span class="fc bfc" id="L221" title="All 2 branches covered.">        val direccionError = if (datos.direccion.isBlank()) {</span>
+<span class="fc" id="L222">            &quot;La dirección es obligatoria&quot;</span>
+<span class="fc" id="L223">        } else null</span>
+
+<span class="fc bfc" id="L225" title="All 2 branches covered.">        val terminosError = if (!datos.aceptaTerminos) {</span>
+<span class="fc" id="L226">            &quot;Debes aceptar los términos&quot;</span>
+<span class="fc" id="L227">        } else null</span>
+
+<span class="fc" id="L229">        val tieneErrores =</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">            nombreError != null ||</span>
+<span class="fc bfc" id="L231" title="All 2 branches covered.">                    emailError != null ||</span>
+<span class="fc bfc" id="L232" title="All 2 branches covered.">                    passwordError != null ||</span>
+<span class="pc bpc" id="L233" title="1 of 2 branches missed.">                    direccionError != null ||</span>
+<span class="fc bfc" id="L234" title="All 2 branches covered.">                    terminosError != null</span>
+
+<span class="fc" id="L236">        _uiState.update {</span>
+<span class="fc" id="L237">            it.copy(</span>
+<span class="fc" id="L238">                nombreError = nombreError,</span>
+<span class="fc" id="L239">                emailError = emailError,</span>
+<span class="fc" id="L240">                passwordError = passwordError,</span>
+<span class="fc" id="L241">                direccionError = direccionError,</span>
+<span class="fc" id="L242">                terminosError = terminosError,</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">                esValido = !tieneErrores</span>
+<span class="fc" id="L244">            )</span>
+        }
+
+<span class="fc bfc" id="L247" title="All 2 branches covered.">        return !tieneErrores</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

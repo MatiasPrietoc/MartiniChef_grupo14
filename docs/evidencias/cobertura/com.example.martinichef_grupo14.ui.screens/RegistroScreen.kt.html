@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">RegistroScreen.kt</span></div><h1>RegistroScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.example.martinichef_grupo14.viewmodel.UsuarioViewModel
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.filled.Home
+
+<span class="nc bnc" id="L24" title="All 2 branches missed.">@Composable</span>
+fun RegistroScreen(
+<span class="nc bnc" id="L26" title="All 2 branches missed.">    modifier: Modifier = Modifier,</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">    navController: NavController? = null,</span>
+<span class="nc" id="L28">    viewModel: UsuarioViewModel = viewModel()</span>
+<span class="nc bnc" id="L29" title="All 6 branches missed.">) {</span>
+<span class="nc" id="L30">    val uiState by viewModel.uiState.collectAsState()</span>
+<span class="nc bnc" id="L31" title="All 2 branches missed.">    if (uiState.cargandoPerfil) {</span>
+<span class="nc" id="L32">        Box(</span>
+<span class="nc" id="L33">            modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L34">            contentAlignment = Alignment.Center</span>
+        ) {
+<span class="nc" id="L36">            CircularProgressIndicator()</span>
+<span class="nc" id="L37">        }</span>
+
+<span class="nc" id="L39">        return</span>
+    }
+
+<span class="nc" id="L42">    Column(</span>
+<span class="nc" id="L43">        modifier = modifier</span>
+<span class="nc" id="L44">            .fillMaxSize()</span>
+<span class="nc" id="L45">            .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L46">            .padding(24.dp),</span>
+<span class="nc" id="L47">        verticalArrangement = Arrangement.Center,</span>
+<span class="nc" id="L48">        horizontalAlignment = Alignment.CenterHorizontally</span>
+    ) {
+<span class="nc" id="L50">        Text(</span>
+<span class="nc" id="L51">            text = &quot;Registro de Usuario&quot;,</span>
+<span class="nc" id="L52">            style = MaterialTheme.typography.headlineMedium</span>
+        )
+
+<span class="nc" id="L55">        Spacer(modifier = Modifier.height(24.dp))</span>
+
+        // 1. Campo Nombre
+<span class="nc" id="L58">        OutlinedTextField(</span>
+<span class="nc" id="L59">            value = uiState.nombre,</span>
+<span class="nc" id="L60">            onValueChange = { viewModel.onNombreChanged(it) },</span>
+<span class="nc" id="L61">            label = { Text(&quot;Nombre Completo&quot;) },</span>
+<span class="nc" id="L62">            leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },</span>
+<span class="nc" id="L63">            trailingIcon = {</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">                if (uiState.nombreError != null) {</span>
+<span class="nc" id="L65">                    Icon(Icons.Default.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error)</span>
+                }
+<span class="nc" id="L67">            },</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">            isError = uiState.nombreError != null,</span>
+<span class="nc" id="L69">            supportingText = {</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">                uiState.nombreError?.let { Text(text = it, color = MaterialTheme.colorScheme.error) }</span>
+<span class="nc" id="L71">            },</span>
+<span class="nc" id="L72">            singleLine = true,</span>
+<span class="nc" id="L73">            modifier = Modifier.fillMaxWidth()</span>
+        )
+
+<span class="nc" id="L76">        Spacer(modifier = Modifier.height(12.dp))</span>
+
+        // 2. Campo Email
+<span class="nc" id="L79">        OutlinedTextField(</span>
+<span class="nc" id="L80">            value = uiState.email,</span>
+<span class="nc" id="L81">            onValueChange = { viewModel.onEmailChanged(it) },</span>
+<span class="nc" id="L82">            label = { Text(&quot;Correo Electrónico&quot;) },</span>
+<span class="nc" id="L83">            leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },</span>
+<span class="nc" id="L84">            trailingIcon = {</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">                if (uiState.emailError != null) {</span>
+<span class="nc" id="L86">                    Icon(Icons.Default.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error)</span>
+                }
+<span class="nc" id="L88">            },</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">            isError = uiState.emailError != null,</span>
+<span class="nc" id="L90">            supportingText = {</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">                uiState.emailError?.let { Text(text = it, color = MaterialTheme.colorScheme.error) }</span>
+<span class="nc" id="L92">            },</span>
+<span class="nc" id="L93">            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),</span>
+<span class="nc" id="L94">            singleLine = true,</span>
+<span class="nc" id="L95">            modifier = Modifier.fillMaxWidth()</span>
+        )
+
+<span class="nc" id="L98">        Spacer(modifier = Modifier.height(12.dp))</span>
+
+        // 3. Campo Contraseña
+<span class="nc" id="L101">        OutlinedTextField(</span>
+<span class="nc" id="L102">            value = uiState.password,</span>
+<span class="nc" id="L103">            onValueChange = { viewModel.onPasswordChanged(it) },</span>
+<span class="nc" id="L104">            label = { Text(&quot;Contraseña&quot;) },</span>
+<span class="nc" id="L105">            leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },</span>
+<span class="nc" id="L106">            trailingIcon = {</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">                if (uiState.passwordError != null) {</span>
+<span class="nc" id="L108">                    Icon(Icons.Default.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error)</span>
+                }
+<span class="nc" id="L110">            },</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">            isError = uiState.passwordError != null,</span>
+<span class="nc" id="L112">            supportingText = {</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">                uiState.passwordError?.let { Text(text = it, color = MaterialTheme.colorScheme.error) }</span>
+<span class="nc" id="L114">            },</span>
+<span class="nc" id="L115">            visualTransformation = PasswordVisualTransformation(),</span>
+<span class="nc" id="L116">            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),</span>
+<span class="nc" id="L117">            singleLine = true,</span>
+<span class="nc" id="L118">            modifier = Modifier.fillMaxWidth()</span>
+        )
+
+<span class="nc" id="L121">        Spacer(modifier = Modifier.height(24.dp))</span>
+<span class="nc" id="L122">        OutlinedTextField(</span>
+<span class="nc" id="L123">            value = uiState.direccion,</span>
+<span class="nc" id="L124">            onValueChange = { viewModel.onDireccionChanged(it) },</span>
+<span class="nc" id="L125">            label = { Text(&quot;Dirección&quot;) },</span>
+<span class="nc" id="L126">            leadingIcon = {</span>
+<span class="nc" id="L127">                Icon(</span>
+<span class="nc" id="L128">                    imageVector = Icons.Default.Home,</span>
+<span class="nc" id="L129">                    contentDescription = null</span>
+                )
+<span class="nc" id="L131">            },</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">            isError = uiState.direccionError != null,</span>
+<span class="nc" id="L133">            supportingText = {</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">                uiState.direccionError?.let {</span>
+<span class="nc" id="L135">                    Text(it, color = MaterialTheme.colorScheme.error)</span>
+<span class="nc" id="L136">                }</span>
+<span class="nc" id="L137">            },</span>
+<span class="nc" id="L138">            trailingIcon = {</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                if (uiState.direccionError != null) {</span>
+<span class="nc" id="L140">                    Icon(</span>
+<span class="nc" id="L141">                        imageVector = Icons.Default.Error,</span>
+<span class="nc" id="L142">                        contentDescription = &quot;Error en la dirección&quot;,</span>
+<span class="nc" id="L143">                        tint = MaterialTheme.colorScheme.error</span>
+                    )
+                }
+<span class="nc" id="L146">            },</span>
+<span class="nc" id="L147">            singleLine = true,</span>
+<span class="nc" id="L148">            modifier = Modifier.fillMaxWidth()</span>
+        )
+
+<span class="nc" id="L151">        Spacer(modifier = Modifier.height(12.dp))</span>
+
+<span class="nc" id="L153">        Row(</span>
+<span class="nc" id="L154">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L155">            verticalAlignment = Alignment.CenterVertically</span>
+        ) {
+<span class="nc" id="L157">            Checkbox(</span>
+<span class="nc" id="L158">                checked = uiState.aceptaTerminos,</span>
+<span class="nc" id="L159">                onCheckedChange = { viewModel.onTerminosChanged(it) }</span>
+            )
+<span class="nc" id="L161">            Text(</span>
+<span class="nc" id="L162">                text = &quot;Acepto los términos y condiciones&quot;,</span>
+<span class="nc" id="L163">                modifier = Modifier.weight(1f)</span>
+            )
+<span class="nc" id="L165">        }</span>
+
+<span class="nc bnc" id="L167" title="All 2 branches missed.">        uiState.terminosError?.let {</span>
+<span class="nc" id="L168">            Text(</span>
+<span class="nc" id="L169">                text = it,</span>
+<span class="nc" id="L170">                color = MaterialTheme.colorScheme.error,</span>
+<span class="nc" id="L171">                style = MaterialTheme.typography.bodySmall,</span>
+<span class="nc" id="L172">                modifier = Modifier.fillMaxWidth()</span>
+            )
+<span class="nc" id="L174">        }</span>
+
+<span class="nc" id="L176">        Spacer(modifier = Modifier.height(24.dp))</span>
+        // Botón Registrarse
+<span class="nc bnc" id="L178" title="All 2 branches missed.">        uiState.errorGuardado?.let { mensaje -&gt;</span>
+<span class="nc" id="L179">            Text(</span>
+<span class="nc" id="L180">                text = mensaje,</span>
+<span class="nc" id="L181">                color = MaterialTheme.colorScheme.error,</span>
+<span class="nc" id="L182">                modifier = Modifier.fillMaxWidth()</span>
+            )
+
+<span class="nc" id="L185">            Spacer(modifier = Modifier.height(8.dp))</span>
+<span class="nc" id="L186">        }</span>
+<span class="nc" id="L187">        Button(</span>
+<span class="nc" id="L188">            onClick = {</span>
+<span class="nc" id="L189">                viewModel.guardarRegistro {</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">                    navController?.navigate(&quot;resumen&quot;)</span>
+<span class="nc" id="L191">                }</span>
+<span class="nc" id="L192">            },</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">            enabled = !uiState.guardando,</span>
+<span class="nc" id="L194">            modifier = Modifier</span>
+<span class="nc" id="L195">                .fillMaxWidth()</span>
+<span class="nc" id="L196">                .height(50.dp)</span>
+<span class="nc" id="L197">        ) {</span>
+<span class="nc" id="L198">            Text(</span>
+<span class="nc bnc" id="L199" title="All 2 branches missed.">                text = if (uiState.guardando)</span>
+<span class="nc" id="L200">                    &quot;Guardando...&quot;</span>
+                else
+<span class="nc" id="L202">                    &quot;Registrar y Continuar&quot;</span>
+            )
+<span class="nc" id="L204">        }</span>
+
+<span class="nc" id="L206">        Spacer(modifier = Modifier.height(12.dp))</span>
+
+<span class="nc" id="L208">        OutlinedButton(</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">            onClick = { navController?.popBackStack() },</span>
+<span class="nc" id="L210">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L211">        ) {</span>
+<span class="nc" id="L212">            Text(&quot;Volver&quot;)</span>
+<span class="nc" id="L213">        }</span>
+<span class="nc" id="L214">    }</span>
+<span class="nc" id="L215">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

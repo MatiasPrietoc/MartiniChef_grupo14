@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MisDatosViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.viewmodel</a> &gt; <span class="el_source">MisDatosViewModel.kt</span></div><h1>MisDatosViewModel.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.viewmodel
+
+import android.app.Application
+import android.util.Patterns
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.martinichef_grupo14.data.UsuarioDataStore
+import com.example.martinichef_grupo14.model.PerfilGuardado
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.io.IOException
+
+<span class="fc" id="L15">data class MisDatosUiState(</span>
+<span class="fc" id="L16">    val perfilGuardado: PerfilGuardado? = null,</span>
+<span class="fc" id="L17">    val nombre: String = &quot;&quot;,</span>
+<span class="fc" id="L18">    val email: String = &quot;&quot;,</span>
+<span class="fc" id="L19">    val direccion: String = &quot;&quot;,</span>
+<span class="fc" id="L20">    val cargando: Boolean = true,</span>
+<span class="fc" id="L21">    val editando: Boolean = false,</span>
+<span class="fc" id="L22">    val guardando: Boolean = false,</span>
+<span class="fc" id="L23">    val error: String? = null,</span>
+<span class="fc" id="L24">    val mensaje: String? = null</span>
+<span class="fc" id="L25">)</span>
+
+<span class="pc" id="L27">class MisDatosViewModel @JvmOverloads constructor(</span>
+    application: Application,
+<span class="fc" id="L29">    private val usuarioDataStore: UsuarioDataStore =</span>
+<span class="nc" id="L30">        UsuarioDataStore(application)</span>
+<span class="pc" id="L31">) : AndroidViewModel(application) {</span>
+
+<span class="fc" id="L33">    private val _uiState = MutableStateFlow(MisDatosUiState())</span>
+<span class="fc" id="L34">    val uiState = _uiState.asStateFlow()</span>
+
+<span class="fc" id="L36">    init {</span>
+<span class="fc" id="L37">        viewModelScope.launch {</span>
+<span class="fc" id="L38">            try {</span>
+<span class="pc" id="L39">                usuarioDataStore.perfilFlow.collect { perfil -&gt;</span>
+<span class="fc" id="L40">                    _uiState.update { actual -&gt;</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">                        if (actual.editando) {</span>
+<span class="fc" id="L42">                            actual.copy(</span>
+<span class="fc" id="L43">                                perfilGuardado = perfil,</span>
+<span class="fc" id="L44">                                cargando = false</span>
+                            )
+                        } else {
+<span class="fc" id="L47">                            actual.copy(</span>
+<span class="fc" id="L48">                                perfilGuardado = perfil,</span>
+<span class="fc bfc" id="L49" title="All 4 branches covered.">                                nombre = perfil?.nombre.orEmpty(),</span>
+<span class="fc bfc" id="L50" title="All 4 branches covered.">                                email = perfil?.email.orEmpty(),</span>
+<span class="fc bfc" id="L51" title="All 4 branches covered.">                                direccion = perfil?.direccion.orEmpty(),</span>
+<span class="fc" id="L52">                                cargando = false</span>
+                            )
+<span class="fc" id="L54">                        }</span>
+                    }
+<span class="fc" id="L56">                }</span>
+<span class="fc" id="L57">            } catch (_: IOException) {</span>
+<span class="fc" id="L58">                _uiState.update {</span>
+<span class="fc" id="L59">                    it.copy(</span>
+<span class="fc" id="L60">                        cargando = false,</span>
+<span class="fc" id="L61">                        error = &quot;No se pudieron cargar tus datos.&quot;</span>
+<span class="fc" id="L62">                    )</span>
+                }
+            }
+<span class="fc" id="L65">        }</span>
+<span class="fc" id="L66">    }</span>
+
+    fun comenzarEdicion() {
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        val perfil = _uiState.value.perfilGuardado ?: return</span>
+
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (_uiState.value.guardando) return</span>
+
+<span class="fc" id="L73">        _uiState.update {</span>
+<span class="fc" id="L74">            it.copy(</span>
+<span class="fc" id="L75">                nombre = perfil.nombre,</span>
+<span class="fc" id="L76">                email = perfil.email,</span>
+<span class="fc" id="L77">                direccion = perfil.direccion,</span>
+<span class="fc" id="L78">                editando = true,</span>
+<span class="fc" id="L79">                error = null,</span>
+<span class="fc" id="L80">                mensaje = null</span>
+<span class="fc" id="L81">            )</span>
+        }
+<span class="fc" id="L83">    }</span>
+
+    fun onNombreChanged(nombre: String) {
+<span class="pc bpc" id="L86" title="1 of 4 branches missed.">        if (!_uiState.value.editando || _uiState.value.guardando) return</span>
+
+<span class="fc" id="L88">        _uiState.update {</span>
+<span class="fc" id="L89">            it.copy(nombre = nombre, error = null)</span>
+        }
+<span class="fc" id="L91">    }</span>
+
+    fun onEmailChanged(email: String) {
+<span class="pc bpc" id="L94" title="1 of 4 branches missed.">        if (!_uiState.value.editando || _uiState.value.guardando) return</span>
+
+<span class="fc" id="L96">        _uiState.update {</span>
+<span class="fc" id="L97">            it.copy(email = email, error = null)</span>
+        }
+<span class="fc" id="L99">    }</span>
+
+    fun onDireccionChanged(direccion: String) {
+<span class="pc bpc" id="L102" title="1 of 4 branches missed.">        if (!_uiState.value.editando || _uiState.value.guardando) return</span>
+
+<span class="fc" id="L104">        _uiState.update {</span>
+<span class="fc" id="L105">            it.copy(direccion = direccion, error = null)</span>
+        }
+<span class="fc" id="L107">    }</span>
+
+    fun cancelarEdicion() {
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (_uiState.value.guardando) return</span>
+
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        val perfil = _uiState.value.perfilGuardado ?: return</span>
+
+<span class="fc" id="L114">        _uiState.update {</span>
+<span class="fc" id="L115">            it.copy(</span>
+<span class="fc" id="L116">                nombre = perfil.nombre,</span>
+<span class="fc" id="L117">                email = perfil.email,</span>
+<span class="fc" id="L118">                direccion = perfil.direccion,</span>
+<span class="fc" id="L119">                editando = false,</span>
+<span class="fc" id="L120">                error = null,</span>
+<span class="fc" id="L121">                mensaje = null</span>
+<span class="fc" id="L122">            )</span>
+        }
+<span class="fc" id="L124">    }</span>
+
+    fun guardarCambios() {
+<span class="fc" id="L127">        val datos = _uiState.value</span>
+
+<span class="pc bpc" id="L129" title="1 of 4 branches missed.">        if (!datos.editando || datos.guardando) return</span>
+
+<span class="fc" id="L131">        val nombre = datos.nombre.trim()</span>
+<span class="fc" id="L132">        val email = datos.email.trim()</span>
+<span class="fc" id="L133">        val direccion = datos.direccion.trim()</span>
+
+<span class="fc" id="L135">        val errorValidacion = when {</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">            nombre.isBlank() -&gt;</span>
+<span class="fc" id="L137">                &quot;El nombre no puede estar vacío.&quot;</span>
+
+<span class="fc bfc" id="L139" title="All 2 branches covered.">            email.isBlank() -&gt;</span>
+<span class="fc" id="L140">                &quot;El correo es obligatorio.&quot;</span>
+
+<span class="fc bfc" id="L142" title="All 2 branches covered.">            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -&gt;</span>
+<span class="fc" id="L143">                &quot;Ingresa un correo electrónico válido.&quot;</span>
+
+<span class="fc bfc" id="L145" title="All 2 branches covered.">            direccion.isBlank() -&gt;</span>
+<span class="fc" id="L146">                &quot;La dirección no puede estar vacía.&quot;</span>
+
+<span class="fc" id="L148">            else -&gt; null</span>
+        }
+
+<span class="fc bfc" id="L151" title="All 2 branches covered.">        if (errorValidacion != null) {</span>
+<span class="fc" id="L152">            _uiState.update {</span>
+<span class="fc" id="L153">                it.copy(error = errorValidacion)</span>
+            }
+<span class="fc" id="L155">            return</span>
+        }
+
+<span class="fc" id="L158">        _uiState.update {</span>
+<span class="fc" id="L159">            it.copy(</span>
+<span class="fc" id="L160">                guardando = true,</span>
+<span class="fc" id="L161">                error = null,</span>
+<span class="fc" id="L162">                mensaje = null</span>
+<span class="fc" id="L163">            )</span>
+        }
+
+<span class="fc" id="L166">        viewModelScope.launch {</span>
+<span class="fc" id="L167">            try {</span>
+                // Al omitir password, se conserva la contraseña actual.
+<span class="fc" id="L169">                usuarioDataStore.guardarPerfil(</span>
+<span class="fc" id="L170">                    nombre = nombre,</span>
+<span class="fc" id="L171">                    email = email,</span>
+<span class="fc" id="L172">                    direccion = direccion</span>
+                )
+
+<span class="fc" id="L175">                val perfilActualizado = PerfilGuardado(</span>
+<span class="fc" id="L176">                    nombre = nombre,</span>
+<span class="fc" id="L177">                    email = email,</span>
+<span class="fc" id="L178">                    direccion = direccion</span>
+                )
+
+<span class="fc" id="L181">                _uiState.update {</span>
+<span class="fc" id="L182">                    it.copy(</span>
+<span class="fc" id="L183">                        perfilGuardado = perfilActualizado,</span>
+<span class="fc" id="L184">                        nombre = nombre,</span>
+<span class="fc" id="L185">                        email = email,</span>
+<span class="fc" id="L186">                        direccion = direccion,</span>
+<span class="fc" id="L187">                        editando = false,</span>
+<span class="fc" id="L188">                        mensaje = &quot;Tus datos se actualizaron correctamente.&quot;</span>
+<span class="fc" id="L189">                    )</span>
+                }
+<span class="fc" id="L191">            } catch (_: IOException) {</span>
+<span class="fc" id="L192">                _uiState.update {</span>
+<span class="fc" id="L193">                    it.copy(</span>
+<span class="fc" id="L194">                        error = &quot;No se pudieron guardar los cambios. Intenta nuevamente.&quot;</span>
+<span class="fc" id="L195">                    )</span>
+                }
+            } finally {
+<span class="fc" id="L198">                _uiState.update {</span>
+<span class="fc" id="L199">                    it.copy(guardando = false)</span>
+                }
+            }
+<span class="fc" id="L202">        }</span>
+<span class="fc" id="L203">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecetasRepository.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.repository</a> &gt; <span class="el_source">RecetasRepository.kt</span></div><h1>RecetasRepository.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.repository
+
+import com.example.martinichef_grupo14.R
+import com.example.martinichef_grupo14.model.Receta
+
+object RecetasRepository {
+
+<span class="fc" id="L8">    private val recetas = listOf(</span>
+<span class="fc" id="L9">        Receta(</span>
+<span class="fc" id="L10">            id = 1,</span>
+<span class="fc" id="L11">            titulo = &quot;Pasta al tomate&quot;,</span>
+<span class="fc" id="L12">            descripcion = &quot;Una preparación sencilla para comenzar.&quot;,</span>
+<span class="fc" id="L13">            tiempoMinutos = 20,</span>
+<span class="fc" id="L14">            imagenResId = R.drawable.receta_pasta_tomate,</span>
+<span class="fc" id="L15">            ingredientes = listOf(</span>
+<span class="fc" id="L16">                &quot;200 g de pasta&quot;,</span>
+<span class="fc" id="L17">                &quot;1 taza de salsa de tomate&quot;,</span>
+<span class="fc" id="L18">                &quot;1 cucharada de aceite de oliva&quot;,</span>
+<span class="fc" id="L19">                &quot;Sal a gusto&quot;,</span>
+<span class="fc" id="L20">                &quot;Albahaca para decorar, opcional&quot;</span>
+            ),
+<span class="fc" id="L22">            pasos = listOf(</span>
+<span class="fc" id="L23">                &quot;Cocinar la pasta según las instrucciones del envase.&quot;,</span>
+<span class="fc" id="L24">                &quot;Calentar el aceite en una sartén.&quot;,</span>
+<span class="fc" id="L25">                &quot;Agregar la salsa de tomate y calentar a fuego bajo.&quot;,</span>
+<span class="fc" id="L26">                &quot;Escurrir la pasta y mezclarla con la salsa.&quot;,</span>
+<span class="fc" id="L27">                &quot;Servir y decorar con albahaca si se desea.&quot;</span>
+            )
+        ),
+
+<span class="fc" id="L31">        Receta(</span>
+<span class="fc" id="L32">            id = 2,</span>
+<span class="fc" id="L33">            titulo = &quot;Ensalada fresca&quot;,</span>
+<span class="fc" id="L34">            descripcion = &quot;Una opción rápida con verduras.&quot;,</span>
+<span class="fc" id="L35">            tiempoMinutos = 10,</span>
+<span class="fc" id="L36">            imagenResId = R.drawable.receta_ensalada_fresca,</span>
+<span class="fc" id="L37">            ingredientes = listOf(</span>
+<span class="fc" id="L38">                &quot;1 lechuga pequeña&quot;,</span>
+<span class="fc" id="L39">                &quot;2 tomates&quot;,</span>
+<span class="fc" id="L40">                &quot;1 pepino&quot;,</span>
+<span class="fc" id="L41">                &quot;1 cucharada de aceite de oliva&quot;,</span>
+<span class="fc" id="L42">                &quot;Jugo de limón y sal a gusto&quot;</span>
+            ),
+<span class="fc" id="L44">            pasos = listOf(</span>
+<span class="fc" id="L45">                &quot;Lavar las verduras.&quot;,</span>
+<span class="fc" id="L46">                &quot;Cortar la lechuga, los tomates y el pepino.&quot;,</span>
+<span class="fc" id="L47">                &quot;Mezclar las verduras en un recipiente.&quot;,</span>
+<span class="fc" id="L48">                &quot;Aliñar con aceite, limón y sal al servir.&quot;</span>
+            )
+        ),
+
+<span class="fc" id="L52">        Receta(</span>
+<span class="fc" id="L53">            id = 3,</span>
+<span class="fc" id="L54">            titulo = &quot;Crema de zapallo y zanahoria&quot;,</span>
+<span class="fc" id="L55">            descripcion = &quot;Una crema suave y colorida para días frescos.&quot;,</span>
+<span class="fc" id="L56">            tiempoMinutos = 35,</span>
+<span class="fc" id="L57">            imagenResId = R.drawable.receta_crema_zapallo,</span>
+<span class="fc" id="L58">            ingredientes = listOf(</span>
+<span class="fc" id="L59">                &quot;500 g de zapallo pelado&quot;,</span>
+<span class="fc" id="L60">                &quot;2 zanahorias&quot;,</span>
+<span class="fc" id="L61">                &quot;1/2 cebolla&quot;,</span>
+<span class="fc" id="L62">                &quot;1 cucharada de aceite de oliva&quot;,</span>
+<span class="fc" id="L63">                &quot;700 ml de agua o caldo de verduras&quot;,</span>
+<span class="fc" id="L64">                &quot;Sal y pimienta a gusto&quot;,</span>
+<span class="fc" id="L65">                &quot;Perejil para decorar, opcional&quot;</span>
+            ),
+<span class="fc" id="L67">            pasos = listOf(</span>
+<span class="fc" id="L68">                &quot;Lavar y cortar el zapallo y las zanahorias en cubos.&quot;,</span>
+<span class="fc" id="L69">                &quot;Picar la cebolla y cocinarla con el aceite en una olla.&quot;,</span>
+<span class="fc" id="L70">                &quot;Agregar el zapallo, las zanahorias y el caldo.&quot;,</span>
+<span class="fc" id="L71">                &quot;Cocinar hasta que las verduras estén blandas.&quot;,</span>
+<span class="fc" id="L72">                &quot;Retirar del fuego y dejar bajar la temperatura.&quot;,</span>
+<span class="fc" id="L73">                &quot;Triturar con una batidora de inmersión hasta obtener una crema.&quot;,</span>
+<span class="fc" id="L74">                &quot;Ajustar la textura con más agua si es necesario.&quot;,</span>
+<span class="fc" id="L75">                &quot;Sazonar, calentar suavemente y servir.&quot;</span>
+            )
+        ),
+
+<span class="fc" id="L79">        Receta(</span>
+<span class="fc" id="L80">            id = 4,</span>
+<span class="fc" id="L81">            titulo = &quot;Panqueques de avena y plátano&quot;,</span>
+<span class="fc" id="L82">            descripcion = &quot;Un desayuno sencillo con avena y fruta.&quot;,</span>
+<span class="fc" id="L83">            tiempoMinutos = 20,</span>
+<span class="fc" id="L84">            imagenResId = R.drawable.receta_panqueques_avena,</span>
+<span class="fc" id="L85">            ingredientes = listOf(</span>
+<span class="fc" id="L86">                &quot;1 plátano maduro&quot;,</span>
+<span class="fc" id="L87">                &quot;1 huevo&quot;,</span>
+<span class="fc" id="L88">                &quot;1/2 taza de avena&quot;,</span>
+<span class="fc" id="L89">                &quot;1/4 taza de leche&quot;,</span>
+<span class="fc" id="L90">                &quot;1/2 cucharadita de polvos de hornear&quot;,</span>
+<span class="fc" id="L91">                &quot;Aceite para la sartén&quot;,</span>
+<span class="fc" id="L92">                &quot;Rodajas de plátano para servir&quot;,</span>
+<span class="fc" id="L93">                &quot;Miel para acompañar, opcional&quot;</span>
+            ),
+<span class="fc" id="L95">            pasos = listOf(</span>
+<span class="fc" id="L96">                &quot;Moler el plátano en un recipiente.&quot;,</span>
+<span class="fc" id="L97">                &quot;Agregar el huevo y la leche y mezclar.&quot;,</span>
+<span class="fc" id="L98">                &quot;Incorporar la avena molida y los polvos de hornear.&quot;,</span>
+<span class="fc" id="L99">                &quot;Dejar reposar la mezcla durante cinco minutos.&quot;,</span>
+<span class="fc" id="L100">                &quot;Calentar una sartén antiadherente ligeramente aceitada.&quot;,</span>
+<span class="fc" id="L101">                &quot;Formar panqueques pequeños y cocinar a fuego medio-bajo.&quot;,</span>
+<span class="fc" id="L102">                &quot;Voltear cuando aparezcan burbujas y la base esté firme.&quot;,</span>
+<span class="fc" id="L103">                &quot;Cocinar el otro lado hasta que el centro esté cocido.&quot;,</span>
+<span class="fc" id="L104">                &quot;Servir con rodajas de plátano y miel si se desea.&quot;</span>
+            )
+        )
+    )
+
+    fun obtenerRecetas(): List&lt;Receta&gt; {
+<span class="fc" id="L110">        return recetas</span>
+    }
+
+    fun buscarPorId(id: Int): Receta? {
+<span class="fc bfc" id="L114" title="All 6 branches covered.">        return recetas.find { it.id == id }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

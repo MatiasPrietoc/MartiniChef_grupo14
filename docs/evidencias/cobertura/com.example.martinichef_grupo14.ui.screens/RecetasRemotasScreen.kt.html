@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecetasRemotasScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">RecetasRemotasScreen.kt</span></div><h1>RecetasRemotasScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.martinichef_grupo14.data.model.RecetaDto
+import com.example.martinichef_grupo14.viewmodel.FormularioReceta
+import com.example.martinichef_grupo14.viewmodel.GestionRecetasState
+import com.example.martinichef_grupo14.viewmodel.RecetasRemotasUiState
+
+@Composable
+fun RecetasRemotasScreen(
+    estado: RecetasRemotasUiState,
+    gestion: GestionRecetasState,
+    onReintentar: () -&gt; Unit,
+    onVolver: () -&gt; Unit,
+    onNueva: () -&gt; Unit,
+    onEditar: (RecetaDto) -&gt; Unit,
+    onSolicitarEliminar: (RecetaDto) -&gt; Unit,
+    onCambiarFormulario: (FormularioReceta) -&gt; Unit,
+    onGuardar: () -&gt; Unit,
+    onConfirmarEliminar: () -&gt; Unit,
+    onCerrarDialogo: () -&gt; Unit
+<span class="nc" id="L31">) {</span>
+<span class="nc" id="L32">    Column(</span>
+<span class="nc" id="L33">        modifier = Modifier.fillMaxSize()</span>
+    ) {
+<span class="nc" id="L35">        TextButton(</span>
+<span class="nc" id="L36">            onClick = onVolver,</span>
+<span class="nc bnc" id="L37" title="All 2 branches missed.">            enabled = !gestion.ocupado,</span>
+<span class="nc" id="L38">            modifier = Modifier.padding(horizontal = 16.dp)</span>
+<span class="nc" id="L39">        ) {</span>
+<span class="nc" id="L40">            Text(&quot;← Volver&quot;)</span>
+<span class="nc" id="L41">        }</span>
+
+<span class="nc" id="L43">        Text(</span>
+<span class="nc" id="L44">            text = &quot;Recetas de mi cocina&quot;,</span>
+<span class="nc" id="L45">            style = MaterialTheme.typography.headlineSmall,</span>
+<span class="nc" id="L46">            modifier = Modifier.padding(horizontal = 24.dp)</span>
+        )
+
+<span class="nc" id="L49">        Text(</span>
+<span class="nc" id="L50">            text = &quot;Crea y organiza tus preparaciones.&quot;,</span>
+<span class="nc" id="L51">            modifier = Modifier.padding(</span>
+<span class="nc" id="L52">                horizontal = 24.dp,</span>
+<span class="nc" id="L53">                vertical = 8.dp</span>
+            )
+        )
+
+<span class="nc" id="L57">        Button(</span>
+<span class="nc" id="L58">            onClick = onNueva,</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">            enabled = !gestion.ocupado,</span>
+<span class="nc" id="L60">            modifier = Modifier</span>
+<span class="nc" id="L61">                .padding(horizontal = 24.dp)</span>
+<span class="nc" id="L62">                .fillMaxWidth()</span>
+<span class="nc" id="L63">        ) {</span>
+<span class="nc" id="L64">            Text(&quot;Crear receta&quot;)</span>
+<span class="nc" id="L65">        }</span>
+
+<span class="nc" id="L67">        when (estado) {</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">            RecetasRemotasUiState.Cargando -&gt; {</span>
+<span class="nc" id="L69">                Box(</span>
+<span class="nc" id="L70">                    modifier = Modifier</span>
+<span class="nc" id="L71">                        .weight(1f)</span>
+<span class="nc" id="L72">                        .fillMaxWidth(),</span>
+<span class="nc" id="L73">                    contentAlignment = Alignment.Center</span>
+                ) {
+<span class="nc" id="L75">                    CircularProgressIndicator()</span>
+<span class="nc" id="L76">                }</span>
+            }
+
+<span class="nc bnc" id="L79" title="All 2 branches missed.">            is RecetasRemotasUiState.Error -&gt; {</span>
+<span class="nc" id="L80">                Column(</span>
+<span class="nc" id="L81">                    modifier = Modifier</span>
+<span class="nc" id="L82">                        .weight(1f)</span>
+<span class="nc" id="L83">                        .padding(24.dp),</span>
+<span class="nc" id="L84">                    verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+                ) {
+<span class="nc" id="L86">                    Text(</span>
+<span class="nc" id="L87">                        text = estado.mensaje,</span>
+<span class="nc" id="L88">                        color = MaterialTheme.colorScheme.error</span>
+                    )
+
+<span class="nc" id="L91">                    Button(</span>
+<span class="nc" id="L92">                        onClick = onReintentar,</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">                        enabled = !gestion.ocupado</span>
+<span class="nc" id="L94">                    ) {</span>
+<span class="nc" id="L95">                        Text(&quot;Reintentar&quot;)</span>
+<span class="nc" id="L96">                    }</span>
+<span class="nc" id="L97">                }</span>
+            }
+
+<span class="nc bnc" id="L100" title="All 2 branches missed.">            is RecetasRemotasUiState.Exito -&gt; {</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">                if (estado.recetas.isEmpty()) {</span>
+<span class="nc" id="L102">                    Text(</span>
+<span class="nc" id="L103">                        text = &quot;Todavía no tienes recetas. ¡Crea la primera!&quot;,</span>
+<span class="nc" id="L104">                        modifier = Modifier.padding(24.dp)</span>
+                    )
+<span class="nc" id="L106">                } else {</span>
+<span class="nc" id="L107">                    LazyColumn(</span>
+<span class="nc" id="L108">                        modifier = Modifier</span>
+<span class="nc" id="L109">                            .weight(1f)</span>
+<span class="nc" id="L110">                            .fillMaxWidth(),</span>
+<span class="nc" id="L111">                        contentPadding = PaddingValues(24.dp),</span>
+<span class="nc" id="L112">                        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+<span class="nc bnc" id="L113" title="All 16 branches missed.">                    ) {</span>
+<span class="nc" id="L114">                        items(</span>
+<span class="nc" id="L115">                            items = estado.recetas,</span>
+<span class="nc" id="L116">                            key = { it.id }</span>
+                        ) { receta -&gt;
+<span class="nc" id="L118">                            Card(</span>
+<span class="nc" id="L119">                                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L120">                            ) {</span>
+<span class="nc" id="L121">                                Column(</span>
+<span class="nc" id="L122">                                    modifier = Modifier.padding(16.dp),</span>
+                                    verticalArrangement =
+<span class="nc" id="L124">                                        Arrangement.spacedBy(8.dp)</span>
+                                ) {
+<span class="nc" id="L126">                                    Text(</span>
+<span class="nc" id="L127">                                        text = receta.titulo,</span>
+<span class="nc" id="L128">                                        style = MaterialTheme.typography.titleLarge</span>
+                                    )
+
+<span class="nc" id="L131">                                    Text(receta.descripcion)</span>
+
+<span class="nc" id="L133">                                    Text(</span>
+<span class="nc" id="L134">                                        text = &quot;${receta.tiempoMinutos} minutos&quot;,</span>
+<span class="nc" id="L135">                                        color = MaterialTheme.colorScheme.primary</span>
+                                    )
+
+<span class="nc" id="L138">                                    Text(</span>
+<span class="nc" id="L139">                                        text = &quot;Ingredientes&quot;,</span>
+<span class="nc" id="L140">                                        style = MaterialTheme.typography.titleMedium</span>
+                                    )
+
+<span class="nc" id="L143">                                    receta.ingredientes.forEach {</span>
+<span class="nc" id="L144">                                        Text(&quot;• $it&quot;)</span>
+<span class="nc" id="L145">                                    }</span>
+
+<span class="nc" id="L147">                                    Text(</span>
+<span class="nc" id="L148">                                        text = &quot;Preparación&quot;,</span>
+<span class="nc" id="L149">                                        style = MaterialTheme.typography.titleMedium</span>
+                                    )
+
+<span class="nc" id="L152">                                    receta.pasos.forEachIndexed { indice, paso -&gt;</span>
+<span class="nc" id="L153">                                        Text(&quot;${indice + 1}. $paso&quot;)</span>
+<span class="nc" id="L154">                                    }</span>
+
+<span class="nc" id="L156">                                    OutlinedButton(</span>
+<span class="nc" id="L157">                                        onClick = { onEditar(receta) },</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">                                        enabled = !gestion.ocupado,</span>
+<span class="nc" id="L159">                                        modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L160">                                    ) {</span>
+<span class="nc" id="L161">                                        Text(&quot;Editar receta&quot;)</span>
+<span class="nc" id="L162">                                    }</span>
+
+<span class="nc" id="L164">                                    TextButton(</span>
+<span class="nc" id="L165">                                        onClick = {</span>
+<span class="nc" id="L166">                                            onSolicitarEliminar(receta)</span>
+<span class="nc" id="L167">                                        },</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">                                        enabled = !gestion.ocupado,</span>
+<span class="nc" id="L169">                                        modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L170">                                    ) {</span>
+<span class="nc" id="L171">                                        Text(</span>
+<span class="nc" id="L172">                                            text = &quot;Eliminar receta&quot;,</span>
+<span class="nc" id="L173">                                            color = MaterialTheme.colorScheme.error</span>
+                                        )
+<span class="nc" id="L175">                                    }</span>
+<span class="nc" id="L176">                                }</span>
+<span class="nc" id="L177">                            }</span>
+<span class="nc" id="L178">                        }</span>
+<span class="nc" id="L179">                    }</span>
+                }
+            }
+        }
+<span class="nc" id="L183">    }</span>
+
+<span class="nc" id="L185">    val formulario = gestion.formulario</span>
+
+<span class="nc bnc" id="L187" title="All 2 branches missed.">    if (formulario != null) {</span>
+<span class="nc" id="L188">        AlertDialog(</span>
+<span class="nc" id="L189">            onDismissRequest = onCerrarDialogo,</span>
+<span class="nc" id="L190">            title = {</span>
+<span class="nc" id="L191">                Text(</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">                    if (formulario.id == null) {</span>
+<span class="nc" id="L193">                        &quot;Crear receta&quot;</span>
+                    } else {
+<span class="nc" id="L195">                        &quot;Editar receta&quot;</span>
+                    }
+                )
+<span class="nc" id="L198">            },</span>
+<span class="nc" id="L199">            text = {</span>
+<span class="nc" id="L200">                Column(</span>
+<span class="nc" id="L201">                    modifier = Modifier</span>
+<span class="nc" id="L202">                        .heightIn(max = 400.dp)</span>
+<span class="nc" id="L203">                        .verticalScroll(rememberScrollState()),</span>
+<span class="nc" id="L204">                    verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                ) {
+<span class="nc" id="L206">                    CampoFormularioReceta(</span>
+<span class="nc" id="L207">                        etiqueta = &quot;Título&quot;,</span>
+<span class="nc" id="L208">                        valor = formulario.titulo,</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">                        habilitado = !gestion.ocupado,</span>
+<span class="nc" id="L210">                        unaLinea = true,</span>
+<span class="nc" id="L211">                        onCambio = {</span>
+<span class="nc" id="L212">                            onCambiarFormulario(</span>
+<span class="nc" id="L213">                                formulario.copy(titulo = it)</span>
+                            )
+<span class="nc" id="L215">                        }</span>
+                    )
+
+<span class="nc" id="L218">                    CampoFormularioReceta(</span>
+<span class="nc" id="L219">                        etiqueta = &quot;Descripción&quot;,</span>
+<span class="nc" id="L220">                        valor = formulario.descripcion,</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">                        habilitado = !gestion.ocupado,</span>
+<span class="nc" id="L222">                        onCambio = {</span>
+<span class="nc" id="L223">                            onCambiarFormulario(</span>
+<span class="nc" id="L224">                                formulario.copy(descripcion = it)</span>
+                            )
+<span class="nc" id="L226">                        }</span>
+                    )
+
+<span class="nc" id="L229">                    CampoFormularioReceta(</span>
+<span class="nc" id="L230">                        etiqueta = &quot;Tiempo en minutos&quot;,</span>
+<span class="nc" id="L231">                        valor = formulario.tiempo,</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">                        habilitado = !gestion.ocupado,</span>
+<span class="nc" id="L233">                        unaLinea = true,</span>
+<span class="nc" id="L234">                        onCambio = {</span>
+<span class="nc" id="L235">                            onCambiarFormulario(</span>
+<span class="nc" id="L236">                                formulario.copy(tiempo = it)</span>
+                            )
+<span class="nc" id="L238">                        }</span>
+                    )
+
+<span class="nc" id="L241">                    Text(&quot;Escribe un ingrediente por línea.&quot;)</span>
+
+<span class="nc" id="L243">                    CampoFormularioReceta(</span>
+<span class="nc" id="L244">                        etiqueta = &quot;Ingredientes&quot;,</span>
+<span class="nc" id="L245">                        valor = formulario.ingredientes,</span>
+<span class="nc bnc" id="L246" title="All 2 branches missed.">                        habilitado = !gestion.ocupado,</span>
+<span class="nc" id="L247">                        onCambio = {</span>
+<span class="nc" id="L248">                            onCambiarFormulario(</span>
+<span class="nc" id="L249">                                formulario.copy(ingredientes = it)</span>
+                            )
+<span class="nc" id="L251">                        }</span>
+                    )
+
+<span class="nc" id="L254">                    Text(&quot;Escribe un paso por línea.&quot;)</span>
+
+<span class="nc" id="L256">                    CampoFormularioReceta(</span>
+<span class="nc" id="L257">                        etiqueta = &quot;Pasos&quot;,</span>
+<span class="nc" id="L258">                        valor = formulario.pasos,</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">                        habilitado = !gestion.ocupado,</span>
+<span class="nc" id="L260">                        onCambio = {</span>
+<span class="nc" id="L261">                            onCambiarFormulario(</span>
+<span class="nc" id="L262">                                formulario.copy(pasos = it)</span>
+                            )
+<span class="nc" id="L264">                        }</span>
+                    )
+
+<span class="nc bnc" id="L267" title="All 2 branches missed.">                    gestion.error?.let {</span>
+<span class="nc" id="L268">                        Text(</span>
+<span class="nc" id="L269">                            text = it,</span>
+<span class="nc" id="L270">                            color = MaterialTheme.colorScheme.error</span>
+                        )
+<span class="nc" id="L272">                    }</span>
+<span class="nc" id="L273">                }</span>
+<span class="nc" id="L274">            },</span>
+<span class="nc" id="L275">            confirmButton = {</span>
+<span class="nc" id="L276">                TextButton(</span>
+<span class="nc" id="L277">                    onClick = onGuardar,</span>
+<span class="nc bnc" id="L278" title="All 2 branches missed.">                    enabled = !gestion.ocupado</span>
+<span class="nc" id="L279">                ) {</span>
+<span class="nc" id="L280">                    Text(</span>
+<span class="nc bnc" id="L281" title="All 2 branches missed.">                        if (gestion.ocupado) &quot;Guardando…&quot; else &quot;Guardar&quot;</span>
+                    )
+<span class="nc" id="L283">                }</span>
+<span class="nc" id="L284">            },</span>
+<span class="nc" id="L285">            dismissButton = {</span>
+<span class="nc" id="L286">                TextButton(</span>
+<span class="nc" id="L287">                    onClick = onCerrarDialogo,</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">                    enabled = !gestion.ocupado</span>
+<span class="nc" id="L289">                ) {</span>
+<span class="nc" id="L290">                    Text(&quot;Cancelar&quot;)</span>
+<span class="nc" id="L291">                }</span>
+<span class="nc" id="L292">            }</span>
+        )
+    }
+
+<span class="nc" id="L296">    val recetaEliminar = gestion.pendienteEliminar</span>
+
+<span class="nc bnc" id="L298" title="All 2 branches missed.">    if (recetaEliminar != null) {</span>
+<span class="nc" id="L299">        AlertDialog(</span>
+<span class="nc" id="L300">            onDismissRequest = onCerrarDialogo,</span>
+<span class="nc" id="L301">            title = {</span>
+<span class="nc" id="L302">                Text(&quot;Eliminar receta&quot;)</span>
+<span class="nc" id="L303">            },</span>
+<span class="nc" id="L304">            text = {</span>
+<span class="nc" id="L305">                Column(</span>
+<span class="nc" id="L306">                    verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                ) {
+<span class="nc" id="L308">                    Text(</span>
+<span class="nc" id="L309">                        &quot;¿Quieres eliminar «${recetaEliminar.titulo}»? &quot; +</span>
+                                &quot;Esta acción no se puede deshacer.&quot;
+                    )
+
+<span class="nc bnc" id="L313" title="All 2 branches missed.">                    gestion.error?.let {</span>
+<span class="nc" id="L314">                        Text(</span>
+<span class="nc" id="L315">                            text = it,</span>
+<span class="nc" id="L316">                            color = MaterialTheme.colorScheme.error</span>
+                        )
+<span class="nc" id="L318">                    }</span>
+<span class="nc" id="L319">                }</span>
+<span class="nc" id="L320">            },</span>
+<span class="nc" id="L321">            confirmButton = {</span>
+<span class="nc" id="L322">                TextButton(</span>
+<span class="nc" id="L323">                    onClick = onConfirmarEliminar,</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">                    enabled = !gestion.ocupado</span>
+<span class="nc" id="L325">                ) {</span>
+<span class="nc" id="L326">                    Text(</span>
+<span class="nc bnc" id="L327" title="All 2 branches missed.">                        text = if (gestion.ocupado) {</span>
+<span class="nc" id="L328">                            &quot;Eliminando…&quot;</span>
+                        } else {
+<span class="nc" id="L330">                            &quot;Eliminar&quot;</span>
+                        },
+<span class="nc" id="L332">                        color = MaterialTheme.colorScheme.error</span>
+                    )
+<span class="nc" id="L334">                }</span>
+<span class="nc" id="L335">            },</span>
+<span class="nc" id="L336">            dismissButton = {</span>
+<span class="nc" id="L337">                TextButton(</span>
+<span class="nc" id="L338">                    onClick = onCerrarDialogo,</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">                    enabled = !gestion.ocupado</span>
+<span class="nc" id="L340">                ) {</span>
+<span class="nc" id="L341">                    Text(&quot;Cancelar&quot;)</span>
+<span class="nc" id="L342">                }</span>
+<span class="nc" id="L343">            }</span>
+        )
+    }
+<span class="nc" id="L346">}</span>
+
+@Composable
+private fun CampoFormularioReceta(
+    etiqueta: String,
+    valor: String,
+    habilitado: Boolean,
+    onCambio: (String) -&gt; Unit,
+<span class="nc" id="L354">    unaLinea: Boolean = false</span>
+<span class="nc bnc" id="L355" title="All 2 branches missed.">) {</span>
+<span class="nc" id="L356">    OutlinedTextField(</span>
+<span class="nc" id="L357">        value = valor,</span>
+<span class="nc" id="L358">        onValueChange = onCambio,</span>
+<span class="nc" id="L359">        label = { Text(etiqueta) },</span>
+<span class="nc" id="L360">        enabled = habilitado,</span>
+<span class="nc" id="L361">        singleLine = unaLinea,</span>
+<span class="nc" id="L362">        modifier = Modifier.fillMaxWidth()</span>
+    )
+<span class="nc" id="L364">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppNavigation.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.navigation</a> &gt; <span class="el_source">AppNavigation.kt</span></div><h1>AppNavigation.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.navigation
+
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.martinichef_grupo14.repository.AprendizajeRepository
+import com.example.martinichef_grupo14.repository.RecetasRepository
+import com.example.martinichef_grupo14.ui.components.BarraNavegacion
+import com.example.martinichef_grupo14.ui.screens.*
+import com.example.martinichef_grupo14.viewmodel.*
+
+@Composable
+fun AppNavigation(
+    ajustesViewModel: AjustesViewModel
+<span class="nc" id="L27">) {</span>
+<span class="nc" id="L28">    val navController = rememberNavController()</span>
+
+<span class="nc" id="L30">    val estadoViewModel: EstadoViewModel = viewModel()</span>
+<span class="nc" id="L31">    val usuarioViewModel: UsuarioViewModel = viewModel()</span>
+<span class="nc" id="L32">    val loginViewModel: LoginViewModel = viewModel()</span>
+<span class="nc" id="L33">    val perfilViewModel: PerfilViewModel = viewModel()</span>
+
+<span class="nc" id="L35">    val loginState by loginViewModel.uiState.collectAsState()</span>
+<span class="nc" id="L36">    val entradaActual by navController.currentBackStackEntryAsState()</span>
+<span class="nc bnc" id="L37" title="All 4 branches missed.">    val rutaActual = entradaActual?.destination?.route</span>
+
+<span class="nc" id="L39">    val mostrarBarra = rutaActual in listOf(</span>
+<span class="nc" id="L40">        &quot;pantalla_principal&quot;,</span>
+<span class="nc" id="L41">        &quot;recetas&quot;,</span>
+<span class="nc" id="L42">        &quot;aprender&quot;,</span>
+<span class="nc" id="L43">        &quot;perfil&quot;,</span>
+<span class="nc" id="L44">        &quot;settings&quot;</span>
+    )
+
+<span class="nc" id="L47">    val volverAlInicio: () -&gt; Unit = {</span>
+<span class="nc" id="L48">        val encontroInicio = navController.popBackStack(</span>
+<span class="nc" id="L49">            route = &quot;pantalla_principal&quot;,</span>
+<span class="nc" id="L50">            inclusive = false</span>
+        )
+
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        if (!encontroInicio) {</span>
+<span class="nc" id="L54">            navController.navigate(&quot;pantalla_principal&quot;) {</span>
+<span class="nc" id="L55">                popUpTo(navController.graph.id) {</span>
+<span class="nc" id="L56">                    inclusive = false</span>
+<span class="nc" id="L57">                }</span>
+<span class="nc" id="L58">                launchSingleTop = true</span>
+<span class="nc" id="L59">            }</span>
+        }
+<span class="nc" id="L61">    }</span>
+
+<span class="nc" id="L63">    Scaffold(</span>
+<span class="nc" id="L64">        bottomBar = {</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">            if (mostrarBarra) {</span>
+<span class="nc" id="L66">                BarraNavegacion(</span>
+<span class="nc" id="L67">                    rutaActual = rutaActual,</span>
+<span class="nc" id="L68">                    onNavegar = { destino -&gt;</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">                        if (rutaActual != destino) {</span>
+<span class="nc" id="L70">                            navController.navigate(destino) {</span>
+<span class="nc" id="L71">                                popUpTo(&quot;pantalla_principal&quot;) {</span>
+<span class="nc" id="L72">                                    saveState = true</span>
+<span class="nc" id="L73">                                }</span>
+<span class="nc" id="L74">                                launchSingleTop = true</span>
+<span class="nc" id="L75">                                restoreState = true</span>
+<span class="nc" id="L76">                            }</span>
+                        }
+<span class="nc" id="L78">                    }</span>
+                )
+            }
+<span class="nc" id="L81">        }</span>
+<span class="nc" id="L82">    ) { espacioInterior -&gt;</span>
+<span class="nc" id="L83">        NavHost(</span>
+<span class="nc" id="L84">            navController = navController,</span>
+<span class="nc" id="L85">            startDestination = &quot;intro&quot;,</span>
+<span class="nc" id="L86">            modifier = Modifier</span>
+<span class="nc" id="L87">                .fillMaxSize()</span>
+<span class="nc" id="L88">                .padding(espacioInterior)</span>
+<span class="nc" id="L89">                .consumeWindowInsets(espacioInterior)</span>
+<span class="nc" id="L90">        ) {</span>
+<span class="nc" id="L91">            composable(&quot;intro&quot;) {</span>
+<span class="nc" id="L92">                IntroScreen(</span>
+<span class="nc" id="L93">                    onTerminar = {</span>
+<span class="nc" id="L94">                        navController.navigate(&quot;login&quot;) {</span>
+<span class="nc" id="L95">                            popUpTo(&quot;intro&quot;) {</span>
+<span class="nc" id="L96">                                inclusive = true</span>
+<span class="nc" id="L97">                            }</span>
+<span class="nc" id="L98">                            launchSingleTop = true</span>
+<span class="nc" id="L99">                        }</span>
+<span class="nc" id="L100">                    }</span>
+                )
+<span class="nc" id="L102">            }</span>
+
+<span class="nc" id="L104">            composable(&quot;login&quot;) {</span>
+<span class="nc" id="L105">                LoginScreen(</span>
+<span class="nc" id="L106">                    email = loginState.email,</span>
+<span class="nc" id="L107">                    password = loginState.password,</span>
+<span class="nc" id="L108">                    error = loginState.error,</span>
+<span class="nc" id="L109">                    cargando = loginState.cargando,</span>
+<span class="nc" id="L110">                    onEmailChanged = {</span>
+<span class="nc" id="L111">                        loginViewModel.onEmailChanged(it)</span>
+<span class="nc" id="L112">                    },</span>
+<span class="nc" id="L113">                    onPasswordChanged = {</span>
+<span class="nc" id="L114">                        loginViewModel.onPasswordChanged(it)</span>
+<span class="nc" id="L115">                    },</span>
+<span class="nc" id="L116">                    onIngresar = {</span>
+<span class="nc" id="L117">                        loginViewModel.ingresar {</span>
+<span class="nc" id="L118">                            navController.navigate(&quot;pantalla_principal&quot;) {</span>
+<span class="nc" id="L119">                                popUpTo(&quot;login&quot;) {</span>
+<span class="nc" id="L120">                                    inclusive = true</span>
+<span class="nc" id="L121">                                }</span>
+<span class="nc" id="L122">                                launchSingleTop = true</span>
+<span class="nc" id="L123">                            }</span>
+<span class="nc" id="L124">                        }</span>
+<span class="nc" id="L125">                    },</span>
+<span class="nc" id="L126">                    onRegistro = {</span>
+<span class="nc" id="L127">                        navController.navigate(&quot;registro&quot;)</span>
+<span class="nc" id="L128">                    }</span>
+                )
+<span class="nc" id="L130">            }</span>
+
+<span class="nc" id="L132">            composable(&quot;pantalla_principal&quot;) {</span>
+<span class="nc" id="L133">                PantallaPrincipal(</span>
+<span class="nc" id="L134">                    navController = navController,</span>
+<span class="nc" id="L135">                    viewModel = estadoViewModel,</span>
+<span class="nc" id="L136">                    perfilViewModel = perfilViewModel</span>
+                )
+<span class="nc" id="L138">            }</span>
+
+<span class="nc" id="L140">            composable(&quot;registro&quot;) {</span>
+<span class="nc" id="L141">                RegistroScreen(</span>
+<span class="nc" id="L142">                    navController = navController,</span>
+<span class="nc" id="L143">                    viewModel = usuarioViewModel</span>
+                )
+<span class="nc" id="L145">            }</span>
+
+<span class="nc" id="L147">            composable(&quot;recetas&quot;) {</span>
+<span class="nc" id="L148">                RecetasScreen(</span>
+<span class="nc" id="L149">                    recetas = RecetasRepository.obtenerRecetas(),</span>
+<span class="nc" id="L150">                    onVerReceta = { id -&gt;</span>
+<span class="nc" id="L151">                        navController.navigate(&quot;detalle_receta/$id&quot;)</span>
+<span class="nc" id="L152">                    },</span>
+<span class="nc" id="L153">                    onVolverInicio = volverAlInicio,</span>
+<span class="nc" id="L154">                    onVerRecetasRemotas = {</span>
+<span class="nc" id="L155">                        navController.navigate(&quot;recetas_remotas&quot;)</span>
+<span class="nc" id="L156">                    }</span>
+                )
+<span class="nc" id="L158">            }</span>
+
+<span class="nc" id="L160">            composable(</span>
+<span class="nc" id="L161">                route = &quot;detalle_receta/{id}&quot;,</span>
+<span class="nc" id="L162">                arguments = listOf(</span>
+<span class="nc" id="L163">                    navArgument(&quot;id&quot;) {</span>
+<span class="nc" id="L164">                        type = NavType.IntType</span>
+<span class="nc" id="L165">                    }</span>
+                )
+<span class="nc" id="L167">            ) { entrada -&gt;</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">                val id = entrada.arguments?.getInt(&quot;id&quot;)</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">                val receta = id?.let {</span>
+<span class="nc" id="L170">                    RecetasRepository.buscarPorId(it)</span>
+                }
+
+<span class="nc" id="L173">                DetalleRecetaScreen(</span>
+<span class="nc" id="L174">                    receta = receta,</span>
+<span class="nc" id="L175">                    onVolver = {</span>
+<span class="nc" id="L176">                        navController.popBackStack()</span>
+<span class="nc" id="L177">                    }</span>
+                )
+<span class="nc" id="L179">            }</span>
+
+<span class="nc" id="L181">            composable(&quot;recetas_remotas&quot;) {</span>
+<span class="nc" id="L182">                val recetasViewModel: RecetasRemotasViewModel = viewModel()</span>
+
+<span class="nc" id="L184">                val estado by recetasViewModel.uiState.collectAsState()</span>
+<span class="nc" id="L185">                val gestion by recetasViewModel.gestion.collectAsState()</span>
+
+<span class="nc" id="L187">                RecetasRemotasScreen(</span>
+<span class="nc" id="L188">                    estado = estado,</span>
+<span class="nc" id="L189">                    gestion = gestion,</span>
+<span class="nc" id="L190">                    onReintentar = recetasViewModel::cargarRecetas,</span>
+<span class="nc" id="L191">                    onVolver = {</span>
+<span class="nc" id="L192">                        navController.popBackStack()</span>
+<span class="nc" id="L193">                    },</span>
+<span class="nc" id="L194">                    onNueva = recetasViewModel::nuevaReceta,</span>
+<span class="nc" id="L195">                    onEditar = recetasViewModel::editarReceta,</span>
+<span class="nc" id="L196">                    onSolicitarEliminar = recetasViewModel::solicitarEliminar,</span>
+<span class="nc" id="L197">                    onCambiarFormulario = recetasViewModel::cambiarFormulario,</span>
+<span class="nc" id="L198">                    onGuardar = recetasViewModel::guardarReceta,</span>
+<span class="nc" id="L199">                    onConfirmarEliminar = recetasViewModel::confirmarEliminar,</span>
+<span class="nc" id="L200">                    onCerrarDialogo = recetasViewModel::cerrarDialogo</span>
+                )
+<span class="nc" id="L202">            }</span>
+
+<span class="nc" id="L204">            composable(&quot;aprender&quot;) {</span>
+<span class="nc" id="L205">                AprenderScreen(</span>
+<span class="nc" id="L206">                    contenidos = AprendizajeRepository.obtenerContenidos(),</span>
+<span class="nc" id="L207">                    onVerContenido = { id -&gt;</span>
+<span class="nc" id="L208">                        navController.navigate(&quot;detalle_aprendizaje/$id&quot;)</span>
+<span class="nc" id="L209">                    },</span>
+<span class="nc" id="L210">                    onVolverInicio = volverAlInicio,</span>
+<span class="nc" id="L211">                    onVerPublicaciones = {</span>
+<span class="nc" id="L212">                        navController.navigate(&quot;publicaciones&quot;)</span>
+<span class="nc" id="L213">                    }</span>
+                )
+<span class="nc" id="L215">            }</span>
+
+<span class="nc" id="L217">            composable(&quot;publicaciones&quot;) {</span>
+<span class="nc" id="L218">                val postViewModel: PostViewModel = viewModel()</span>
+<span class="nc" id="L219">                val estado by postViewModel.uiState.collectAsState()</span>
+
+<span class="nc" id="L221">                PostScreen(</span>
+<span class="nc" id="L222">                    estado = estado,</span>
+<span class="nc" id="L223">                    onReintentar = { postViewModel.cargarPosts() },</span>
+<span class="nc" id="L224">                    onVolver = { navController.popBackStack() }</span>
+                )
+<span class="nc" id="L226">            }</span>
+
+<span class="nc" id="L228">            composable(</span>
+<span class="nc" id="L229">                route = &quot;detalle_aprendizaje/{id}&quot;,</span>
+<span class="nc" id="L230">                arguments = listOf(</span>
+<span class="nc" id="L231">                    navArgument(&quot;id&quot;) {</span>
+<span class="nc" id="L232">                        type = NavType.IntType</span>
+<span class="nc" id="L233">                    }</span>
+                )
+<span class="nc" id="L235">            ) { entrada -&gt;</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">                val id = entrada.arguments?.getInt(&quot;id&quot;)</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">                val contenido = id?.let {</span>
+<span class="nc" id="L238">                    AprendizajeRepository.buscarPorId(it)</span>
+                }
+
+<span class="nc" id="L241">                DetalleAprendizajeScreen(</span>
+<span class="nc" id="L242">                    contenido = contenido,</span>
+<span class="nc" id="L243">                    onVolver = {</span>
+<span class="nc" id="L244">                        navController.popBackStack()</span>
+<span class="nc" id="L245">                    }</span>
+                )
+<span class="nc" id="L247">            }</span>
+
+<span class="nc" id="L249">            composable(&quot;perfil&quot;) {</span>
+<span class="nc" id="L250">                ProfileScreen(</span>
+<span class="nc" id="L251">                    navController = navController,</span>
+<span class="nc" id="L252">                    viewModel = perfilViewModel</span>
+                )
+<span class="nc" id="L254">            }</span>
+
+<span class="nc" id="L256">            composable(&quot;resumen&quot;) {</span>
+<span class="nc" id="L257">                ResumenScreen(</span>
+<span class="nc" id="L258">                    navController = navController,</span>
+<span class="nc" id="L259">                    viewModel = usuarioViewModel</span>
+                )
+<span class="nc" id="L261">            }</span>
+
+<span class="nc" id="L263">            composable(&quot;settings&quot;) {</span>
+<span class="nc" id="L264">                SettingsScreen(</span>
+<span class="nc" id="L265">                    navController = navController,</span>
+<span class="nc" id="L266">                    viewModel = ajustesViewModel</span>
+                )
+<span class="nc" id="L268">            }</span>
+<span class="nc" id="L269">        }</span>
+<span class="nc" id="L270">    }</span>
+<span class="nc" id="L271">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

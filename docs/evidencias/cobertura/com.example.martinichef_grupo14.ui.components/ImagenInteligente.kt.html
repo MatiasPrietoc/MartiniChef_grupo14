@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ImagenInteligente.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.components</a> &gt; <span class="el_source">ImagenInteligente.kt</span></div><h1>ImagenInteligente.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.components
+
+import android.net.Uri
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+
+@Composable
+fun ImagenInteligente(
+    imagenUri: Uri?,
+<span class="nc" id="L21">    modifier: Modifier = Modifier</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">) {</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed.">    if (imagenUri != null) {</span>
+<span class="nc" id="L24">        AsyncImage(</span>
+<span class="nc" id="L25">            model = imagenUri,</span>
+<span class="nc" id="L26">            contentDescription = &quot;Foto de perfil&quot;,</span>
+<span class="nc" id="L27">            modifier = modifier</span>
+<span class="nc" id="L28">                .size(160.dp)</span>
+<span class="nc" id="L29">                .clip(CircleShape)</span>
+<span class="nc" id="L30">                .border(3.dp, MaterialTheme.colorScheme.primary, CircleShape),</span>
+<span class="nc" id="L31">            contentScale = ContentScale.Crop</span>
+        )
+<span class="nc" id="L33">    } else {</span>
+<span class="nc" id="L34">        Icon(</span>
+<span class="nc" id="L35">            imageVector = Icons.Default.AccountCircle,</span>
+<span class="nc" id="L36">            contentDescription = &quot;Icono por defecto&quot;,</span>
+<span class="nc" id="L37">            modifier = modifier.size(160.dp),</span>
+<span class="nc" id="L38">            tint = MaterialTheme.colorScheme.primary</span>
+        )
+    }
+<span class="nc" id="L41">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

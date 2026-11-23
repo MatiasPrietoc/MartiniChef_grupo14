@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecetasRemotasRepository.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.repository</a> &gt; <span class="el_source">RecetasRemotasRepository.kt</span></div><h1>RecetasRemotasRepository.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.repository
+
+import com.example.martinichef_grupo14.data.model.RecetaDto
+import com.example.martinichef_grupo14.data.model.RecetaRequestDto
+import com.example.martinichef_grupo14.data.remote.BackendRetrofitInstance
+import com.example.martinichef_grupo14.data.remote.RecetasApiService
+import retrofit2.HttpException
+
+<span class="pc" id="L9">class RecetasRemotasRepository(</span>
+<span class="fc" id="L10">    private val api: RecetasApiService =</span>
+<span class="nc" id="L11">        BackendRetrofitInstance.recetasApi</span>
+<span class="nc" id="L12">) {</span>
+
+    suspend fun listar(): List&lt;RecetaDto&gt; {
+<span class="fc" id="L15">        return api.listar()</span>
+    }
+
+    suspend fun obtener(id: Long): RecetaDto {
+<span class="fc" id="L19">        return api.obtener(id)</span>
+    }
+
+    suspend fun crear(
+        receta: RecetaRequestDto
+    ): RecetaDto {
+<span class="fc" id="L25">        return api.crear(receta)</span>
+    }
+
+    suspend fun actualizar(
+        id: Long,
+        receta: RecetaRequestDto
+    ): RecetaDto {
+<span class="fc" id="L32">        return api.actualizar(id, receta)</span>
+    }
+
+<span class="fc" id="L35">    suspend fun eliminar(id: Long) {</span>
+<span class="fc" id="L36">        val respuesta = api.eliminar(id)</span>
+
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (!respuesta.isSuccessful) {</span>
+<span class="fc" id="L39">            throw HttpException(respuesta)</span>
+        }
+<span class="fc" id="L41">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
