@@ -1,37 +1,66 @@
-# Firma de MartiniChef
+﻿# Firma reproducible de MartiniChef
 
-El APK de entrega es `app/release/app-release.apk`.
-La firma se creó con el asistente de Android Studio, seleccionando APK
-y la variante release. El alias utilizado es `martinichef`.
+## Configuracion actual
 
-La llave original de esta entrega se creó con el nombre
-`martinichef_entrega`, sin extensión. En el paquete de entrega se incluye
-una copia idéntica con el nombre `martinichef_entrega.jks`.
-Cambiar el nombre no altera su contenido ni sus claves.
+El proyecto utiliza `signingConfigs.entrega` en `app/build.gradle.kts`.
+Gradle lee el archivo local `keystore.properties`, situado junto a
+`settings.gradle.kts`. Ese archivo esta excluido de Git y del paquete
+porque contiene contrasenas.
 
-## Volver a generar con el asistente
+## Reproducir la firma desde los fuentes entregados
 
-1. Abrir el proyecto Android.
-2. Seleccionar Build > Generate Signed App Bundle or APK.
-3. Seleccionar APK y el módulo app.
-4. Elegir Choose existing y seleccionar la llave de esta entrega.
-5. Introducir localmente la contraseña del almacén y la de la clave.
-6. Seleccionar el alias martinichef.
-7. Elegir release y generar el APK.
+1. Copiar `keystore.properties.example` como `keystore.properties` en Android.
+2. Completar localmente las dos contrasenas de la llave.
+3. Mantener la llave en la carpeta Firma del paquete o ajustar storeFile.
+4. Ejecutar desde la carpeta Android:
 
-Las contraseñas no se incluyen en los documentos ni en el repositorio.
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
 
-## Comprobación realizada
+El ejemplo usa esta estructura de entrega:
 
-Se ejecutó apksigner verify --verbose --print-certs sobre el APK de entrega.
-El resultado fue Verifies y la firma v2 resultó válida.
-El certificado identifica a Matías Prieto, país CL.
+```text
+Android/
+Firma/martinichef_entrega.jks
+```
 
-Consultar evidencias/verificacion-firma.txt para la salida original.
+```properties
+storeFile=../Firma/martinichef_entrega.jks
+storePassword=COMPLETAR_LOCALMENTE
+keyAlias=martinichef
+keyPassword=COMPLETAR_LOCALMENTE
+```
 
-## Estado
+Si se utiliza una ruta absoluta de Windows en el archivo de propiedades,
+se deben escapar los caracteres que lo requieran, por ejemplo C\:/ruta/llave.jks.
 
-La firma está verificada. La instalación y comprobación funcional de esta
-versión release en teléfono físico está pendiente.
-La configuración Gradle de firma mediante propiedades locales sigue pendiente;
-el procedimiento reproducible disponible es el asistente descrito arriba.
+La llave original se creo sin extension. La copia de entrega tiene extension
+`.jks` y exactamente los mismos bytes.
+
+## Archivos generados
+
+El resultado de Gradle se encuentra en:
+
+```text
+app/build/outputs/apk/release/app-release.apk
+```
+
+La copia conservada en el proyecto se encuentra en:
+
+```text
+app/release/app-release.apk
+```
+
+El paquete incluye ademas el APK firmado en su raiz.
+
+## Comprobacion realizada
+
+- Compilacion release completada desde Gradle.
+- Firma comprobada con apksigner verify --verbose --print-certs.
+- Firma v2 valida.
+- Certificado de Matias Prieto, pais CL.
+
+La salida original se encuentra en `evidencias/verificacion-firma.txt`.
+La instalacion y prueba funcional del APK release en telefono fisico
+sigue pendiente y no se presenta como realizada.

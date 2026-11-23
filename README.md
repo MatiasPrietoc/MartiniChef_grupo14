@@ -1,4 +1,4 @@
-# MartiniChef — Grupo 14
+﻿# MartiniChef — Grupo 14
 
 Proyecto académico de la asignatura DSY1105 Desarrollo de Aplicaciones
 Móviles, Duoc UC.
@@ -18,7 +18,7 @@ introductoria de cocina mediante una interfaz móvil sencilla.
 
 El proyecto corresponde a una simulación académica.
 
-## Repositorios y planificación
+## Repositorios
 
 - Aplicación Android:
   https://github.com/MatiasPrietoc/MartiniChef_grupo14
@@ -26,8 +26,6 @@ El proyecto corresponde a una simulación académica.
 - Backend Spring Boot:
   https://github.com/MatiasPrietoc/MartiniChef-recetas-service
 
-- Trello:
-  https://trello.com/b/f2L94EoY/master-martini-grupo-14
 
 ## Funcionalidades
 
@@ -156,7 +154,7 @@ La comprobación del diseño en tablet está pendiente.
 - Coroutines Test.
 - Pruebas de interfaz con Compose.
 - JaCoCo.
-- Git, GitHub y Trello.
+- Git y GitHub.
 
 ## Arquitectura Android
 
@@ -583,8 +581,30 @@ ilustrativas del proyecto.
 
 ![Recetas del servidor en la aplicación](docs/evidencias/crud-recetas.png)
 
-La evidencia de Trello y la prueba del APK instalado en un teléfono
-se incorporarán después de realizarlas.
+La prueba del APK instalado en un telefono fisico sigue pendiente.
 
 La configuración y el procedimiento de firma se describen en
 [FIRMA.md](docs/FIRMA.md).
+
+
+### Firma configurada en Gradle
+
+La configuracion `signingConfigs.entrega` de `app/build.gradle.kts`
+lee el archivo local `keystore.properties` de la raiz del proyecto.
+El archivo de contrasenas esta excluido de Git y del paquete de fuentes.
+
+Para generar un APK firmado:
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
+
+Resultado:
+
+```text
+app/build/outputs/apk/release/app-release.apk
+```
+
+Se comprobo la generacion desde Gradle y la firma v2 con apksigner.
+Consultar [FIRMA.md](docs/FIRMA.md) para reproducir la configuracion.
+La prueba de instalacion y funcionamiento en telefono fisico sigue pendiente.

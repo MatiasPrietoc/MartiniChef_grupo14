@@ -1,4 +1,4 @@
-# Resumen de verificación de entrega
+﻿# Resumen de verificación de entrega
 
 73 pruebas unitarias ejecutadas, 0 fallos.
 
@@ -30,10 +30,7 @@ presentarse expresamente al docente.
 ## Pendientes reales
 
 - Probar la instalación y los recorridos del APK release en teléfono físico.
-- Incorporar evidencia actualizada de Trello.
 - Incorporar captura del archivo de llave si se exige como evidencia visual.
-- Completar configuración de firma Gradle mediante propiedades locales.
-- Realizar el commit/push final de Android y verificar los archivos publicados.
 - Comprobar la entrega grupal y activación individual en AVA dentro del plazo.
 - Documentar con el docente la condición actual de entrega individual.
 - La prueba en tablet sigue pendiente por decisión del estudiante.
@@ -41,3 +38,14 @@ presentarse expresamente al docente.
 El backend dispone de un microservicio de recetas. La cantidad y alcance
 de microservicios requeridos debe corresponder a lo definido para el proyecto.
 El servicio no implementa autenticación ni separación de recetas por usuario.
+
+
+## Firma y paquete actualizados
+
+- La configuracion de firma en Gradle esta implementada y comprobada.
+- El APK release firmado supera la verificacion de apksigner.
+- El paquete incluye fuentes Android, fuentes Spring Boot, APK y llave.
+- Trello queda fuera de esta entrega segun la indicacion actual del estudiante.
+- Sigue pendiente la prueba del APK release en telefono fisico.
+- Se deben enviar al repositorio las ultimas correcciones documentales.
+- La entrega en AVA y su activacion individual no se han realizado desde aqui.
