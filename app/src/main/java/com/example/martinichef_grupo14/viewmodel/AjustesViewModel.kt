@@ -10,11 +10,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.io.IOException
 
-class AjustesViewModel(
-    application: Application
+class AjustesViewModel @JvmOverloads constructor(
+    application: Application,
+    private val ajustesDataStore: AjustesDataStore =
+        AjustesDataStore(application)
 ) : AndroidViewModel(application) {
-
-    private val ajustesDataStore = AjustesDataStore(application)
 
     private val _preferencias =
         MutableStateFlow<PreferenciasApp?>(null)

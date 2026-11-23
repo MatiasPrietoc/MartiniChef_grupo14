@@ -150,7 +150,10 @@ fun AppNavigation(
                     onVerReceta = { id ->
                         navController.navigate("detalle_receta/$id")
                     },
-                    onVolverInicio = volverAlInicio
+                    onVolverInicio = volverAlInicio,
+                    onVerRecetasRemotas = {
+                        navController.navigate("recetas_remotas")
+                    }
                 )
             }
 
@@ -172,6 +175,29 @@ fun AppNavigation(
                     onVolver = {
                         navController.popBackStack()
                     }
+                )
+            }
+
+            composable("recetas_remotas") {
+                val recetasViewModel: RecetasRemotasViewModel = viewModel()
+
+                val estado by recetasViewModel.uiState.collectAsState()
+                val gestion by recetasViewModel.gestion.collectAsState()
+
+                RecetasRemotasScreen(
+                    estado = estado,
+                    gestion = gestion,
+                    onReintentar = recetasViewModel::cargarRecetas,
+                    onVolver = {
+                        navController.popBackStack()
+                    },
+                    onNueva = recetasViewModel::nuevaReceta,
+                    onEditar = recetasViewModel::editarReceta,
+                    onSolicitarEliminar = recetasViewModel::solicitarEliminar,
+                    onCambiarFormulario = recetasViewModel::cambiarFormulario,
+                    onGuardar = recetasViewModel::guardarReceta,
+                    onConfirmarEliminar = recetasViewModel::confirmarEliminar,
+                    onCerrarDialogo = recetasViewModel::cerrarDialogo
                 )
             }
 

@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    jacoco
 }
 
 android {
@@ -20,6 +21,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = false
+        }
+
         release {
             optimization {
                 enable = false
@@ -32,6 +37,12 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
     }
 }
 
@@ -58,6 +69,7 @@ dependencies {
     testImplementation("io.kotest:kotest-assertions-core:5.8.0")
     testImplementation("io.mockk:mockk:1.13.10")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("org.robolectric:robolectric:4.18.1") //roboelectric permite ejecutar codigo que utiliza clase android sin abrir el emulador
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.0")
     testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.10.0")
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -68,6 +80,57 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
 //para usar junit platform pruebas de kotest
+jacoco {
+    toolVersion = "0.8.14"
+}
+
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
     useJUnitPlatform()
+
+    extensions.configure<
+            org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+            > {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
+}
+
+tasks.register<org.gradle.testing.jacoco.tasks.JacocoReport>(
+    "informeCobertura"
+) {
+    dependsOn("testDebugUnitTest")
+
+    executionData(
+        layout.buildDirectory.file(
+            "jacoco/testDebugUnitTest.exec"
+        )
+    )
+
+    classDirectories.setFrom(
+        fileTree(
+            layout.buildDirectory.dir(
+                "intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"
+            )
+        ) {
+            include("com/example/martinichef_grupo14/**")
+            exclude("**/R.class", "**/R$*.class", "**/BuildConfig.class")
+        }
+    )
+
+    sourceDirectories.setFrom(
+        files("src/main/java", "src/main/kotlin")
+    )
+
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+
+        html.outputLocation.set(
+            layout.buildDirectory.dir("reports/jacoco/completo")
+        )
+
+        xml.outputLocation.set(
+            layout.buildDirectory.file("reports/jacoco/completo.xml")
+        )
+    }
 }

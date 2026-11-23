@@ -31,11 +31,11 @@ data class RegistroUiState(
     val cargandoPerfil: Boolean = true
 )
 
-class UsuarioViewModel(
-    application: Application
+class UsuarioViewModel @JvmOverloads constructor(
+    application: Application,
+    private val usuarioDataStore: UsuarioDataStore =
+        UsuarioDataStore(application)
 ) : AndroidViewModel(application) {
-
-    private val usuarioDataStore = UsuarioDataStore(application)
 
     private val _uiState = MutableStateFlow(RegistroUiState())
     val uiState: StateFlow<RegistroUiState> = _uiState.asStateFlow()

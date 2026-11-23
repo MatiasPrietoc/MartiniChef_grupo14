@@ -16,12 +16,15 @@ import java.io.File
 import java.io.IOException
 import java.util.UUID
 
-class PerfilViewModel(
-    application: Application
+class PerfilViewModel @JvmOverloads constructor(
+    application: Application,
+    private val perfilDataStore: PerfilDataStore =
+        PerfilDataStore(application),
+    private val ioDispatcher: kotlinx.coroutines.CoroutineDispatcher =
+        Dispatchers.IO
 ) : AndroidViewModel(application) {
 
     private val contexto = application.applicationContext
-    private val perfilDataStore = PerfilDataStore(contexto)
 
     private val _imagenUri = MutableStateFlow<Uri?>(null)
     val imagenUri = _imagenUri.asStateFlow()
@@ -38,7 +41,7 @@ class PerfilViewModel(
     init {
         viewModelScope.launch {
             try {
-                val fotoGuardada = withContext(Dispatchers.IO) {
+                val fotoGuardada = withContext(ioDispatcher) {
                     val nombre =
                         perfilDataStore.archivoFotoFlow.first()
 
@@ -81,7 +84,7 @@ class PerfilViewModel(
 
         viewModelScope.launch {
             try {
-                val nuevaImagen = withContext(Dispatchers.IO) {
+                val nuevaImagen = withContext(ioDispatcher) {
                     guardarCopia(uri)
                 }
 

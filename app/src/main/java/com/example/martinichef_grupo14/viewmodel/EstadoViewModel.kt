@@ -12,9 +12,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.CancellationException
 import java.io.IOException
 
-class EstadoViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val dataStore = EstadoDataStore(application)
+class EstadoViewModel @JvmOverloads constructor(
+    application: Application,
+    private val dataStore: EstadoDataStore =
+        EstadoDataStore(application)
+) : AndroidViewModel(application) {
 
     private val _activo = MutableStateFlow<Boolean?>(null)
     val activo: StateFlow<Boolean?> = _activo.asStateFlow()

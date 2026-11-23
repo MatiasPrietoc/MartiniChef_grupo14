@@ -14,7 +14,8 @@ import com.example.martinichef_grupo14.ui.components.FotoReceta
 fun RecetasScreen(
     recetas: List<Receta>,
     onVerReceta: (Int) -> Unit,
-    onVolverInicio: () -> Unit
+    onVolverInicio: () -> Unit,
+    onVerRecetasRemotas: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize()
@@ -51,6 +52,14 @@ fun RecetasScreen(
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Spacer(Modifier.height(16.dp))
+
+                OutlinedButton(
+                    onClick = onVerRecetasRemotas,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Mis recetas del servidor")
+                }
             }
 
             items(

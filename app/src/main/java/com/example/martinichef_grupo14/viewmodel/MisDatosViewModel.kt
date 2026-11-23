@@ -24,11 +24,11 @@ data class MisDatosUiState(
     val mensaje: String? = null
 )
 
-class MisDatosViewModel(
-    application: Application
+class MisDatosViewModel @JvmOverloads constructor(
+    application: Application,
+    private val usuarioDataStore: UsuarioDataStore =
+        UsuarioDataStore(application)
 ) : AndroidViewModel(application) {
-
-    private val usuarioDataStore = UsuarioDataStore(application)
 
     private val _uiState = MutableStateFlow(MisDatosUiState())
     val uiState = _uiState.asStateFlow()
