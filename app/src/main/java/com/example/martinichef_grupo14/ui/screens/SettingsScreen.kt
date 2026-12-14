@@ -15,7 +15,8 @@ import kotlin.math.abs
 @Composable
 fun SettingsScreen(
     navController: NavController,
-    viewModel: AjustesViewModel
+    viewModel: AjustesViewModel,
+    onCerrarSesion: () -> Unit = {}
 ) {
     val preferencias by viewModel.preferencias.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -187,6 +188,7 @@ fun SettingsScreen(
 
         OutlinedButton(
             onClick = {
+                onCerrarSesion()
                 navController.navigate("login") {
                     // Elimina las pantallas anteriores del historial.
                     popUpTo(navController.graph.id) {

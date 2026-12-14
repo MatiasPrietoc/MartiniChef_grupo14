@@ -16,103 +16,26 @@ import org.robolectric.annotation.Config
 class PersistenciaLocalTest {
 
     @Test
-    fun guardaElPerfilYCompruebaLasCredenciales() = runTest {
+    fun guardaYActualizaLaCacheDelPerfil() = runTest {
         val contexto = RuntimeEnvironment.getApplication()
         val almacen = UsuarioDataStore(contexto)
-
         assertNull(almacen.perfilFlow.first())
-        assertFalse(almacen.tieneCuentaRegistrada())
+        almacen.guardarPerfil(" Matías "," matias@prueba.cl "," Santiago ")
+        assertEquals(PerfilGuardado("Matías","matias@prueba.cl","Santiago"), almacen.perfilFlow.first())
+        almacen.guardarPerfil("Otro nombre","nuevo@prueba.cl","Valparaíso")
+        assertEquals("nuevo@prueba.cl",UsuarioDataStore(contexto).perfilFlow.first()?.email)
+    }
 
-        assertFalse(
-            almacen.verificarCredenciales(
-                "demo@martinichef.cl",
-                "Martini123"
-            )
-        )
-
-        // Un perfil sin contraseña no constituye una cuenta completa.
-        almacen.guardarPerfil(
-            nombre = "Matías",
-            email = "demo@martinichef.cl",
-            direccion = "Dirección de prueba"
-        )
-
-        assertFalse(almacen.tieneCuentaRegistrada())
-
-        assertFalse(
-            almacen.verificarCredenciales(
-                "demo@martinichef.cl",
-                "Martini123"
-            )
-        )
-
-        // Registro con contraseña.
-        almacen.guardarPerfil(
-            nombre = "  Matías Prieto  ",
-            email = " demo@martinichef.cl ",
-            direccion = " Dirección de prueba ",
-            password = "Martini123"
-        )
-
-        assertTrue(almacen.tieneCuentaRegistrada())
-
-        assertEquals(
-            PerfilGuardado(
-                nombre = "Matías Prieto",
-                email = "demo@martinichef.cl",
-                direccion = "Dirección de prueba"
-            ),
-            almacen.perfilFlow.first()
-        )
-
-        assertTrue(
-            almacen.verificarCredenciales(
-                " DEMO@MARTINICHEF.CL ",
-                "Martini123"
-            )
-        )
-
-        assertFalse(
-            almacen.verificarCredenciales(
-                "otro@martinichef.cl",
-                "Martini123"
-            )
-        )
-
-        assertFalse(
-            almacen.verificarCredenciales(
-                "demo@martinichef.cl",
-                "ClaveIncorrecta"
-            )
-        )
-
-        // Editar el perfil conserva la contraseña anterior.
-        almacen.guardarPerfil(
-            nombre = "Nombre actualizado",
-            email = "nuevo@martinichef.cl",
-            direccion = "Nueva dirección"
-        )
-
-        val otraInstancia = UsuarioDataStore(contexto)
-
-        assertEquals(
-            "Nombre actualizado",
-            otraInstancia.perfilFlow.first()?.nombre
-        )
-
-        assertTrue(
-            otraInstancia.verificarCredenciales(
-                "nuevo@martinichef.cl",
-                "Martini123"
-            )
-        )
-
-        assertFalse(
-            otraInstancia.verificarCredenciales(
-                "demo@martinichef.cl",
-                "Martini123"
-            )
-        )
+    @Test
+    fun cadaCuentaConservaSuPropiaFotografia() = runTest {
+        val contexto = RuntimeEnvironment.getApplication()
+        val primera = PerfilDataStore(contexto, 101L)
+        val segunda = PerfilDataStore(contexto, 202L)
+        primera.guardarNombreArchivo("foto_101.jpg")
+        assertNull(segunda.archivoFotoFlow.first())
+        segunda.guardarNombreArchivo("foto_202.jpg")
+        assertEquals("foto_101.jpg", PerfilDataStore(contexto,101L).archivoFotoFlow.first())
+        assertEquals("foto_202.jpg", PerfilDataStore(contexto,202L).archivoFotoFlow.first())
     }
 
     @Test

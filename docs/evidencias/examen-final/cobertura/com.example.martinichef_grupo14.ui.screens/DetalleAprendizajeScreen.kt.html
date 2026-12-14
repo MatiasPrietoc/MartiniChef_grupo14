@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DetalleAprendizajeScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">DetalleAprendizajeScreen.kt</span></div><h1>DetalleAprendizajeScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.martinichef_grupo14.model.ContenidoAprendizaje
+import com.example.martinichef_grupo14.model.TipoContenido
+
+@Composable
+fun DetalleAprendizajeScreen(
+    contenido: ContenidoAprendizaje?,
+    onVolver: () -&gt; Unit
+<span class="nc" id="L17">) {</span>
+<span class="nc" id="L18">    LazyColumn(</span>
+<span class="nc" id="L19">        modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L20">        contentPadding = PaddingValues(24.dp),</span>
+<span class="nc" id="L21">        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">    ) {</span>
+<span class="nc" id="L23">        item {</span>
+<span class="nc" id="L24">            OutlinedButton(</span>
+<span class="nc" id="L25">                onClick = onVolver</span>
+<span class="nc" id="L26">            ) {</span>
+<span class="nc" id="L27">                Text(&quot;Volver a Aprender&quot;)</span>
+<span class="nc" id="L28">            }</span>
+<span class="nc" id="L29">        }</span>
+
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if (contenido == null) {</span>
+<span class="nc" id="L32">            item {</span>
+<span class="nc" id="L33">                Text(</span>
+<span class="nc" id="L34">                    text = &quot;No se encontró el contenido.&quot;,</span>
+<span class="nc" id="L35">                    color = MaterialTheme.colorScheme.error</span>
+                )
+<span class="nc" id="L37">            }</span>
+        } else {
+<span class="nc" id="L39">            item {</span>
+<span class="nc" id="L40">                Text(</span>
+<span class="nc bnc" id="L41" title="All 2 branches missed.">                    text = if (contenido.tipo == TipoContenido.VIDEO) {</span>
+<span class="nc" id="L42">                        &quot;Guía de video simulado&quot;</span>
+                    } else {
+<span class="nc" id="L44">                        &quot;Curso simulado&quot;</span>
+                    },
+<span class="nc" id="L46">                    style = MaterialTheme.typography.labelLarge,</span>
+<span class="nc" id="L47">                    color = MaterialTheme.colorScheme.primary</span>
+                )
+
+<span class="nc" id="L50">                Spacer(modifier = Modifier.height(8.dp))</span>
+
+<span class="nc" id="L52">                Text(</span>
+<span class="nc" id="L53">                    text = contenido.titulo,</span>
+<span class="nc" id="L54">                    style = MaterialTheme.typography.headlineMedium</span>
+                )
+
+<span class="nc" id="L57">                Spacer(modifier = Modifier.height(12.dp))</span>
+
+<span class="nc" id="L59">                Text(</span>
+<span class="nc" id="L60">                    text = contenido.descripcion,</span>
+<span class="nc" id="L61">                    style = MaterialTheme.typography.bodyLarge</span>
+                )
+
+<span class="nc" id="L64">                Spacer(modifier = Modifier.height(8.dp))</span>
+
+<span class="nc" id="L66">                Text(</span>
+                    text = &quot;Duración estimada: &quot; +
+<span class="nc" id="L68">                            &quot;${contenido.duracionMinutos} minutos&quot;,</span>
+<span class="nc" id="L69">                    style = MaterialTheme.typography.labelLarge</span>
+                )
+<span class="nc" id="L71">            }</span>
+
+<span class="nc" id="L73">            item {</span>
+<span class="nc" id="L74">                Card(</span>
+<span class="nc" id="L75">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L76">                ) {</span>
+<span class="nc" id="L77">                    Text(</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">                        text = if (contenido.tipo == TipoContenido.VIDEO) {</span>
+<span class="nc" id="L79">                            &quot;Esta ficha presenta las ideas de un video &quot; +</span>
+                                    &quot;simulado mediante una guía de lectura.&quot;
+                        } else {
+<span class="nc" id="L82">                            &quot;Recorre las lecciones y practica lo aprendido &quot; +</span>
+                                    &quot;con las recetas del catálogo.&quot;
+                        },
+<span class="nc" id="L85">                        modifier = Modifier.padding(16.dp),</span>
+<span class="nc" id="L86">                        style = MaterialTheme.typography.bodyMedium</span>
+                    )
+<span class="nc" id="L88">                }</span>
+<span class="nc" id="L89">            }</span>
+
+<span class="nc" id="L91">            item {</span>
+<span class="nc" id="L92">                HorizontalDivider()</span>
+
+<span class="nc" id="L94">                Spacer(modifier = Modifier.height(12.dp))</span>
+
+<span class="nc" id="L96">                Text(</span>
+<span class="nc" id="L97">                    text = &quot;Contenido de aprendizaje&quot;,</span>
+<span class="nc" id="L98">                    style = MaterialTheme.typography.titleLarge</span>
+                )
+<span class="nc" id="L100">            }</span>
+
+<span class="nc" id="L102">            itemsIndexed(contenido.lecciones) { indice, leccion -&gt;</span>
+<span class="nc" id="L103">                Card(</span>
+<span class="nc" id="L104">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L105">                ) {</span>
+<span class="nc" id="L106">                    Column(</span>
+<span class="nc" id="L107">                        modifier = Modifier.padding(20.dp),</span>
+<span class="nc" id="L108">                        verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                    ) {
+<span class="nc" id="L110">                        Text(</span>
+<span class="nc" id="L111">                            text = &quot;${indice + 1}. ${leccion.titulo}&quot;,</span>
+<span class="nc" id="L112">                            style = MaterialTheme.typography.titleMedium</span>
+                        )
+
+<span class="nc" id="L115">                        Text(</span>
+<span class="nc" id="L116">                            text = leccion.explicacion,</span>
+<span class="nc" id="L117">                            style = MaterialTheme.typography.bodyLarge</span>
+                        )
+<span class="nc" id="L119">                    }</span>
+<span class="nc" id="L120">                }</span>
+<span class="nc" id="L121">            }</span>
+
+<span class="nc" id="L123">            item {</span>
+<span class="nc" id="L124">                OutlinedButton(</span>
+<span class="nc" id="L125">                    onClick = onVolver,</span>
+<span class="nc" id="L126">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L127">                ) {</span>
+<span class="nc" id="L128">                    Text(&quot;Volver a Aprender&quot;)</span>
+<span class="nc" id="L129">                }</span>
+<span class="nc" id="L130">            }</span>
+        }
+<span class="nc" id="L132">    }</span>
+<span class="nc" id="L133">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

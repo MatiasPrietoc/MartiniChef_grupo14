@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import com.example.martinichef_grupo14.data.model.CuentaDto
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -27,7 +28,8 @@ fun RecetasRemotasScreen(
     onCambiarFormulario: (FormularioReceta) -> Unit,
     onGuardar: () -> Unit,
     onConfirmarEliminar: () -> Unit,
-    onCerrarDialogo: () -> Unit
+    onCerrarDialogo: () -> Unit,
+    usuario: CuentaDto? = null
 ) {
     Column(
         modifier = Modifier.fillMaxSize()
@@ -47,14 +49,14 @@ fun RecetasRemotasScreen(
         )
 
         Text(
-            text = "Crea y organiza tus preparaciones.",
+            text = "Rol: ${usuario?.rol?.name.orEmpty()}. Consulta las preparaciones de la comunidad.",
             modifier = Modifier.padding(
                 horizontal = 24.dp,
                 vertical = 8.dp
             )
         )
 
-        Button(
+        if (usuario?.rol?.puedeCrear == true) Button(
             onClick = onNueva,
             enabled = !gestion.ocupado,
             modifier = Modifier
@@ -153,7 +155,7 @@ fun RecetasRemotasScreen(
                                         Text("${indice + 1}. $paso")
                                     }
 
-                                    OutlinedButton(
+                                    if (usuario?.let { it.rol.puedeEditar(it.id, receta.propietarioId) } == true) OutlinedButton(
                                         onClick = { onEditar(receta) },
                                         enabled = !gestion.ocupado,
                                         modifier = Modifier.fillMaxWidth()
@@ -161,7 +163,7 @@ fun RecetasRemotasScreen(
                                         Text("Editar receta")
                                     }
 
-                                    TextButton(
+                                    if (usuario?.rol?.puedeEliminar == true) TextButton(
                                         onClick = {
                                             onSolicitarEliminar(receta)
                                         },

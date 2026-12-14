@@ -19,9 +19,7 @@ class RecetasRemotasRepository(
         return api.obtener(id)
     }
 
-    suspend fun crear(
-        receta: RecetaRequestDto
-    ): RecetaDto {
+    suspend fun crear(receta: RecetaRequestDto): RecetaDto {
         return api.crear(receta)
     }
 

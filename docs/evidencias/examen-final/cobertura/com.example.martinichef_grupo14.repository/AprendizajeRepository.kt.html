@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AprendizajeRepository.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.repository</a> &gt; <span class="el_source">AprendizajeRepository.kt</span></div><h1>AprendizajeRepository.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.repository
+
+import com.example.martinichef_grupo14.model.ContenidoAprendizaje
+import com.example.martinichef_grupo14.model.Leccion
+import com.example.martinichef_grupo14.model.TipoContenido
+
+object AprendizajeRepository {
+
+<span class="fc" id="L9">    private val contenidos = listOf(</span>
+<span class="fc" id="L10">        ContenidoAprendizaje(</span>
+<span class="fc" id="L11">            id = 1,</span>
+<span class="fc" id="L12">            titulo = &quot;Organización de ingredientes&quot;,</span>
+<span class="fc" id="L13">            descripcion = &quot;Aprende a preparar tu espacio antes de cocinar.&quot;,</span>
+<span class="fc" id="L14">            tipo = TipoContenido.VIDEO,</span>
+<span class="fc" id="L15">            duracionMinutos = 4,</span>
+<span class="fc" id="L16">            lecciones = listOf(</span>
+<span class="fc" id="L17">                Leccion(</span>
+<span class="fc" id="L18">                    titulo = &quot;Lee la receta&quot;,</span>
+<span class="fc" id="L19">                    explicacion = &quot;Revisa los ingredientes y todos los pasos &quot; +</span>
+                            &quot;antes de comenzar. Identifica qué utensilios usarás &quot; +
+                            &quot;y qué preparaciones necesitan más tiempo.&quot;
+                ),
+<span class="fc" id="L23">                Leccion(</span>
+<span class="fc" id="L24">                    titulo = &quot;Prepara las cantidades&quot;,</span>
+<span class="fc" id="L25">                    explicacion = &quot;Mide los ingredientes y colócalos en &quot; +</span>
+                            &quot;recipientes separados. Lava y prepara las verduras &quot; +
+                            &quot;según lo indicado en la receta.&quot;
+                ),
+<span class="fc" id="L29">                Leccion(</span>
+<span class="fc" id="L30">                    titulo = &quot;Ordena tu espacio&quot;,</span>
+<span class="fc" id="L31">                    explicacion = &quot;Deja cerca los utensilios que necesitas &quot; +</span>
+                            &quot;y retira los objetos que no utilizarás. Mantén una &quot; +
+                            &quot;zona libre para apoyar los recipientes.&quot;
+                )
+            )
+        ),
+
+<span class="fc" id="L38">        ContenidoAprendizaje(</span>
+<span class="fc" id="L39">            id = 2,</span>
+<span class="fc" id="L40">            titulo = &quot;Cortes básicos de verduras&quot;,</span>
+<span class="fc" id="L41">            descripcion = &quot;Conoce tres formas de cortar para tus recetas.&quot;,</span>
+<span class="fc" id="L42">            tipo = TipoContenido.VIDEO,</span>
+<span class="fc" id="L43">            duracionMinutos = 6,</span>
+<span class="fc" id="L44">            lecciones = listOf(</span>
+<span class="fc" id="L45">                Leccion(</span>
+<span class="fc" id="L46">                    titulo = &quot;Prepara la tabla&quot;,</span>
+<span class="fc" id="L47">                    explicacion = &quot;Utiliza una tabla estable sobre una &quot; +</span>
+                            &quot;superficie firme. Lava las verduras y apóyalas &quot; +
+                            &quot;sobre una cara plana para evitar que rueden.&quot;
+                ),
+<span class="fc" id="L51">                Leccion(</span>
+<span class="fc" id="L52">                    titulo = &quot;Rodajas y bastones&quot;,</span>
+<span class="fc" id="L53">                    explicacion = &quot;Las rodajas son cortes transversales. &quot; +</span>
+                            &quot;Para obtener bastones, corta primero láminas y &quot; +
+                            &quot;después tiras. Trabaja despacio y mantén los dedos &quot; +
+                            &quot;apartados del filo.&quot;
+                ),
+<span class="fc" id="L58">                Leccion(</span>
+<span class="fc" id="L59">                    titulo = &quot;Cubos de tamaño parecido&quot;,</span>
+<span class="fc" id="L60">                    explicacion = &quot;Agrupa algunos bastones y córtalos &quot; +</span>
+                            &quot;transversalmente para formar cubos. Un tamaño &quot; +
+                            &quot;similar ayuda a que las verduras se cocinen &quot; +
+                            &quot;de manera más uniforme.&quot;
+                )
+            )
+        ),
+
+<span class="fc" id="L68">        ContenidoAprendizaje(</span>
+<span class="fc" id="L69">            id = 3,</span>
+<span class="fc" id="L70">            titulo = &quot;Primeros pasos en la cocina&quot;,</span>
+<span class="fc" id="L71">            descripcion = &quot;Un recorrido introductorio para preparar &quot; +</span>
+                    &quot;tus primeras recetas.&quot;,
+<span class="fc" id="L73">            tipo = TipoContenido.CURSO,</span>
+<span class="fc" id="L74">            duracionMinutos = 45,</span>
+<span class="fc" id="L75">            lecciones = listOf(</span>
+<span class="fc" id="L76">                Leccion(</span>
+<span class="fc" id="L77">                    titulo = &quot;Organización e higiene&quot;,</span>
+<span class="fc" id="L78">                    explicacion = &quot;Comienza lavándote las manos y limpiando &quot; +</span>
+                            &quot;la superficie de trabajo. Separa los utensilios &quot; +
+                            &quot;usados con alimentos crudos de los que utilizarás &quot; +
+                            &quot;con preparaciones listas para servir.&quot;
+                ),
+<span class="fc" id="L83">                Leccion(</span>
+<span class="fc" id="L84">                    titulo = &quot;Conoce tus utensilios&quot;,</span>
+<span class="fc" id="L85">                    explicacion = &quot;Identifica las funciones de la olla, &quot; +</span>
+                            &quot;la sartén, el colador y los recipientes de medida. &quot; +
+                            &quot;Elige un tamaño adecuado para la cantidad de comida &quot; +
+                            &quot;que vas a preparar.&quot;
+                ),
+<span class="fc" id="L90">                Leccion(</span>
+<span class="fc" id="L91">                    titulo = &quot;Planifica una preparación&quot;,</span>
+<span class="fc" id="L92">                    explicacion = &quot;Escoge una receta sencilla del catálogo. &quot; +</span>
+                            &quot;Anota sus ingredientes, revisa los pasos y prepara &quot; +
+                            &quot;los utensilios. Comienza por las tareas que &quot; +
+                            &quot;necesiten más tiempo.&quot;
+                )
+            )
+        ),
+
+<span class="fc" id="L100">        ContenidoAprendizaje(</span>
+<span class="fc" id="L101">            id = 4,</span>
+<span class="fc" id="L102">            titulo = &quot;Desayunos fáciles con avena&quot;,</span>
+<span class="fc" id="L103">            descripcion = &quot;Ideas sencillas para aprovechar la avena &quot; +</span>
+                    &quot;en preparaciones de desayuno.&quot;,
+<span class="fc" id="L105">            tipo = TipoContenido.CURSO,</span>
+<span class="fc" id="L106">            duracionMinutos = 30,</span>
+<span class="fc" id="L107">            lecciones = listOf(</span>
+<span class="fc" id="L108">                Leccion(</span>
+<span class="fc" id="L109">                    titulo = &quot;Prepara los ingredientes&quot;,</span>
+<span class="fc" id="L110">                    explicacion = &quot;Reúne avena, fruta y los ingredientes &quot; +</span>
+                            &quot;indicados en la receta que elijas. Para una mezcla &quot; +
+                            &quot;más fina de panqueques puedes utilizar avena molida.&quot;
+                ),
+<span class="fc" id="L114">                Leccion(</span>
+<span class="fc" id="L115">                    titulo = &quot;Mezcla y ajusta la textura&quot;,</span>
+<span class="fc" id="L116">                    explicacion = &quot;Combina primero los ingredientes húmedos &quot; +</span>
+                            &quot;y luego incorpora la avena. Deja reposar unos minutos &quot; +
+                            &quot;y revisa la consistencia antes de cocinar.&quot;
+                ),
+<span class="fc" id="L120">                Leccion(</span>
+<span class="fc" id="L121">                    titulo = &quot;Practica con el catálogo&quot;,</span>
+<span class="fc" id="L122">                    explicacion = &quot;Abre la receta de panqueques de avena y &quot; +</span>
+                            &quot;plátano. Sigue sus cantidades y pasos, cocina &quot; +
+                            &quot;porciones pequeñas y comprueba que el centro &quot; +
+                            &quot;esté cocido antes de servir.&quot;
+                )
+            )
+        )
+    )
+
+    fun obtenerContenidos(): List&lt;ContenidoAprendizaje&gt; {
+<span class="fc" id="L132">        return contenidos</span>
+    }
+
+    fun buscarPorId(id: Int): ContenidoAprendizaje? {
+<span class="fc bfc" id="L136" title="All 6 branches covered.">        return contenidos.find { it.id == id }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

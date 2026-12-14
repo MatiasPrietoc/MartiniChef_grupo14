@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BackendRetrofitInstance.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.data.remote</a> &gt; <span class="el_source">BackendRetrofitInstance.kt</span></div><h1>BackendRetrofitInstance.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.data.remote
+
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+object BackendRetrofitInstance {
+    private const val BASE_URL = &quot;http://127.0.0.1:8080/&quot;
+    private val cliente =
+<span class="nc" id="L10">        OkHttpClient.Builder()</span>
+<span class="nc" id="L11">            .addInterceptor { cadena -&gt;</span>
+<span class="nc" id="L12">                val peticion = cadena.request().newBuilder()</span>
+<span class="nc" id="L13">                SesionActual.token?.let { peticion.header(&quot;Authorization&quot;, &quot;Bearer $it&quot;) }</span>
+<span class="nc" id="L14">                cadena.proceed(peticion.build())</span>
+            }
+<span class="nc" id="L16">            .build()</span>
+<span class="nc" id="L17">    private val retrofit: Retrofit by lazy {</span>
+<span class="nc" id="L18">        Retrofit.Builder()</span>
+<span class="nc" id="L19">            .baseUrl(BASE_URL)</span>
+<span class="nc" id="L20">            .client(cliente)</span>
+<span class="nc" id="L21">            .addConverterFactory(GsonConverterFactory.create())</span>
+<span class="nc" id="L22">            .build()</span>
+    }
+<span class="nc" id="L24">    val recetasApi: RecetasApiService by lazy { retrofit.create(RecetasApiService::class.java) }</span>
+<span class="nc" id="L25">    val cuentasApi: CuentaApiService by lazy { retrofit.create(CuentaApiService::class.java) }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

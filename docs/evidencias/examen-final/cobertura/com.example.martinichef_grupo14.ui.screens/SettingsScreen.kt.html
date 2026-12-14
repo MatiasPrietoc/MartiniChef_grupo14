@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SettingsScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">SettingsScreen.kt</span></div><h1>SettingsScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.example.martinichef_grupo14.viewmodel.AjustesViewModel
+import kotlin.math.abs
+
+@Composable
+fun SettingsScreen(
+    navController: NavController,
+    viewModel: AjustesViewModel,
+<span class="nc" id="L19">    onCerrarSesion: () -&gt; Unit = {}</span>
+<span class="nc bnc" id="L20" title="All 2 branches missed.">) {</span>
+<span class="nc" id="L21">    val preferencias by viewModel.preferencias.collectAsState()</span>
+<span class="nc" id="L22">    val error by viewModel.error.collectAsState()</span>
+
+<span class="nc" id="L24">    val ajustes = preferencias</span>
+
+<span class="nc bnc" id="L26" title="All 2 branches missed.">    if (ajustes == null) {</span>
+<span class="nc" id="L27">        Box(</span>
+<span class="nc" id="L28">            modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L29">            contentAlignment = Alignment.Center</span>
+        ) {
+<span class="nc" id="L31">            CircularProgressIndicator()</span>
+<span class="nc" id="L32">        }</span>
+<span class="nc" id="L33">        return</span>
+    }
+
+<span class="nc" id="L36">    Column(</span>
+<span class="nc" id="L37">        modifier = Modifier</span>
+<span class="nc" id="L38">            .fillMaxSize()</span>
+<span class="nc" id="L39">            .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L40">            .padding(24.dp),</span>
+<span class="nc" id="L41">        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+    ) {
+<span class="nc" id="L43">        Text(</span>
+<span class="nc" id="L44">            text = &quot;Ajustes&quot;,</span>
+<span class="nc" id="L45">            style = MaterialTheme.typography.headlineMedium</span>
+        )
+
+<span class="nc" id="L48">        Text(</span>
+<span class="nc" id="L49">            text = &quot;Haz que MartiniChef se sienta como tu cocina.&quot;,</span>
+<span class="nc" id="L50">            style = MaterialTheme.typography.bodyLarge,</span>
+<span class="nc" id="L51">            color = MaterialTheme.colorScheme.onSurfaceVariant</span>
+        )
+
+<span class="nc" id="L54">        HorizontalDivider()</span>
+
+<span class="nc" id="L56">        Text(</span>
+<span class="nc" id="L57">            text = &quot;Apariencia&quot;,</span>
+<span class="nc" id="L58">            style = MaterialTheme.typography.titleLarge</span>
+        )
+
+<span class="nc" id="L61">        Row(</span>
+<span class="nc" id="L62">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L63">            horizontalArrangement = Arrangement.spacedBy(12.dp)</span>
+        ) {
+<span class="nc" id="L65">            FilterChip(</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">                selected = !ajustes.modoOscuro,</span>
+<span class="nc bnc" id="L67" title="All 6 branches missed.">                onClick = {</span>
+<span class="nc" id="L68">                    viewModel.cambiarModoOscuro(false)</span>
+<span class="nc" id="L69">                },</span>
+<span class="nc" id="L70">                label = {</span>
+<span class="nc" id="L71">                    Text(&quot;Modo día&quot;)</span>
+<span class="nc" id="L72">                },</span>
+<span class="nc" id="L73">                modifier = Modifier.weight(1f)</span>
+            )
+
+<span class="nc" id="L76">            FilterChip(</span>
+<span class="nc" id="L77">                selected = ajustes.modoOscuro,</span>
+<span class="nc bnc" id="L78" title="All 6 branches missed.">                onClick = {</span>
+<span class="nc" id="L79">                    viewModel.cambiarModoOscuro(true)</span>
+<span class="nc" id="L80">                },</span>
+<span class="nc" id="L81">                label = {</span>
+<span class="nc" id="L82">                    Text(&quot;Modo noche&quot;)</span>
+<span class="nc" id="L83">                },</span>
+<span class="nc" id="L84">                modifier = Modifier.weight(1f)</span>
+            )
+<span class="nc" id="L86">        }</span>
+
+<span class="nc" id="L88">        Text(</span>
+<span class="nc" id="L89">            text = &quot;Tamaño del texto&quot;,</span>
+<span class="nc" id="L90">            style = MaterialTheme.typography.titleLarge</span>
+        )
+
+<span class="nc" id="L93">        Row(</span>
+<span class="nc" id="L94">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L95">            horizontalArrangement = Arrangement.spacedBy(8.dp)</span>
+        ) {
+<span class="nc" id="L97">            val opciones = listOf(</span>
+<span class="nc" id="L98">                &quot;Pequeño&quot; to 0.9f,</span>
+<span class="nc" id="L99">                &quot;Normal&quot; to 1f,</span>
+<span class="nc" id="L100">                &quot;Grande&quot; to 1.2f</span>
+            )
+
+<span class="nc" id="L103">            opciones.forEach { (nombre, escala) -&gt;</span>
+<span class="nc" id="L104">                FilterChip(</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">                    selected = abs(</span>
+<span class="nc" id="L106">                        ajustes.escalaTexto - escala</span>
+<span class="nc" id="L107">                    ) &lt; 0.01f,</span>
+<span class="nc bnc" id="L108" title="All 6 branches missed.">                    onClick = {</span>
+<span class="nc" id="L109">                        viewModel.cambiarEscalaTexto(escala)</span>
+<span class="nc" id="L110">                    },</span>
+<span class="nc" id="L111">                    label = {</span>
+<span class="nc" id="L112">                        Text(nombre)</span>
+<span class="nc" id="L113">                    },</span>
+<span class="nc" id="L114">                    modifier = Modifier.weight(1f)</span>
+                )
+<span class="nc" id="L116">            }</span>
+<span class="nc" id="L117">        }</span>
+
+<span class="nc" id="L119">        Card(</span>
+<span class="nc" id="L120">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L121">        ) {</span>
+<span class="nc" id="L122">            Column(</span>
+<span class="nc" id="L123">                modifier = Modifier.padding(20.dp),</span>
+<span class="nc" id="L124">                verticalArrangement = Arrangement.spacedBy(8.dp)</span>
+            ) {
+<span class="nc" id="L126">                Text(</span>
+<span class="nc" id="L127">                    text = &quot;Así se verá tu texto&quot;,</span>
+<span class="nc" id="L128">                    style = MaterialTheme.typography.titleMedium</span>
+                )
+
+<span class="nc" id="L131">                Text(</span>
+<span class="nc" id="L132">                    text = &quot;Prepara tus ingredientes y disfruta &quot; +</span>
+                            &quot;aprendiendo a cocinar con MartiniChef.&quot;,
+<span class="nc" id="L134">                    style = MaterialTheme.typography.bodyLarge</span>
+                )
+<span class="nc" id="L136">            }</span>
+<span class="nc" id="L137">        }</span>
+
+<span class="nc bnc" id="L139" title="All 2 branches missed.">        error?.let { mensaje -&gt;</span>
+<span class="nc" id="L140">            Text(</span>
+<span class="nc" id="L141">                text = mensaje,</span>
+<span class="nc" id="L142">                color = MaterialTheme.colorScheme.error</span>
+            )
+<span class="nc" id="L144">        }</span>
+
+<span class="nc" id="L146">        HorizontalDivider()</span>
+
+<span class="nc" id="L148">        Text(</span>
+<span class="nc" id="L149">            text = &quot;Mi cuenta&quot;,</span>
+<span class="nc" id="L150">            style = MaterialTheme.typography.titleLarge</span>
+        )
+
+<span class="nc" id="L153">        OutlinedButton(</span>
+<span class="nc" id="L154">            onClick = {</span>
+<span class="nc" id="L155">                navController.navigate(&quot;resumen&quot;) {</span>
+<span class="nc" id="L156">                    launchSingleTop = true</span>
+<span class="nc" id="L157">                }</span>
+<span class="nc" id="L158">            },</span>
+<span class="nc" id="L159">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L160">        ) {</span>
+<span class="nc" id="L161">            Text(&quot;Ver y editar mis datos&quot;)</span>
+<span class="nc" id="L162">        }</span>
+
+<span class="nc" id="L164">        OutlinedButton(</span>
+<span class="nc" id="L165">            onClick = {</span>
+<span class="nc" id="L166">                navController.navigate(&quot;perfil&quot;) {</span>
+<span class="nc" id="L167">                    launchSingleTop = true</span>
+<span class="nc" id="L168">                }</span>
+<span class="nc" id="L169">            },</span>
+<span class="nc" id="L170">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L171">        ) {</span>
+<span class="nc" id="L172">            Text(&quot;Cambiar mi foto de perfil&quot;)</span>
+<span class="nc" id="L173">        }</span>
+
+<span class="nc" id="L175">        HorizontalDivider()</span>
+
+<span class="nc" id="L177">        Button(</span>
+<span class="nc" id="L178">            onClick = {</span>
+<span class="nc" id="L179">                navController.popBackStack(</span>
+<span class="nc" id="L180">                    route = &quot;pantalla_principal&quot;,</span>
+<span class="nc" id="L181">                    inclusive = false</span>
+                )
+<span class="nc" id="L183">            },</span>
+<span class="nc" id="L184">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L185">        ) {</span>
+<span class="nc" id="L186">            Text(&quot;Volver al inicio&quot;)</span>
+<span class="nc" id="L187">        }</span>
+
+<span class="nc" id="L189">        OutlinedButton(</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">            onClick = {</span>
+<span class="nc" id="L191">                onCerrarSesion()</span>
+<span class="nc" id="L192">                navController.navigate(&quot;login&quot;) {</span>
+                    // Elimina las pantallas anteriores del historial.
+<span class="nc" id="L194">                    popUpTo(navController.graph.id) {</span>
+<span class="nc" id="L195">                        inclusive = false</span>
+<span class="nc" id="L196">                    }</span>
+
+<span class="nc" id="L198">                    launchSingleTop = true</span>
+<span class="nc" id="L199">                }</span>
+<span class="nc" id="L200">            },</span>
+<span class="nc" id="L201">            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L202">        ) {</span>
+<span class="nc" id="L203">            Text(&quot;Cerrar sesión&quot;)</span>
+<span class="nc" id="L204">        }</span>
+
+<span class="nc" id="L206">        Text(</span>
+<span class="nc" id="L207">            text = &quot;Al cerrar sesión conservarás tu perfil, &quot; +</span>
+                    &quot;tu foto y tus preferencias en este dispositivo.&quot;,
+<span class="nc" id="L209">            style = MaterialTheme.typography.bodySmall,</span>
+<span class="nc" id="L210">            color = MaterialTheme.colorScheme.onSurfaceVariant</span>
+        )
+<span class="nc" id="L212">    }</span>
+<span class="nc" id="L213">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

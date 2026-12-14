@@ -1,0 +1,30 @@
+{
+  "version": "2.0",
+  "android_pruebas": 91,
+  "android_fallos": 0,
+  "backend_pruebas": 12,
+  "backend_fallos": 0,
+  "alcance_cobertura": [
+    "viewmodel",
+    "repository",
+    "data (persistencia local)"
+  ],
+  "cobertura_logica": {
+    "INSTRUCTION": 86.13,
+    "BRANCH": 70.22,
+    "LINE": 89.32,
+    "COMPLEXITY": 71.29,
+    "METHOD": 83.59,
+    "CLASS": 92.86
+  },
+  "cobertura_modulo_completo": {
+    "INSTRUCTION": 19.33,
+    "BRANCH": 25.04,
+    "LINE": 26.48,
+    "COMPLEXITY": 30.41,
+    "METHOD": 34.43,
+    "CLASS": 48.3
+  },
+  "apk_sha256": "5dc266f7ecc61e64a36ea5ffcd69e7a9cc9670389fe2f452b514bf76d8c4975d",
+  "prueba_dispositivo": "Pendiente: el emulador no completó el arranque en este entorno."
+}

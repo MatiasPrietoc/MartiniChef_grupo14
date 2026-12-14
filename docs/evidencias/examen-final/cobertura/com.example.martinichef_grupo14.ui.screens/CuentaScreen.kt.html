@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CuentaScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">CuentaScreen.kt</span></div><h1>CuentaScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
+import com.example.martinichef_grupo14.R
+import com.example.martinichef_grupo14.data.model.Rol
+import com.example.martinichef_grupo14.data.remote.SesionActual
+import com.example.martinichef_grupo14.viewmodel.*
+
+@Composable
+fun CuentaScreen(
+    modo: ModoCuenta,
+    estado: CuentaState,
+    onCambiar: (String, String) -&gt; Unit,
+    onEnviar: () -&gt; Unit,
+    onLogin: () -&gt; Unit,
+    onRegistro: () -&gt; Unit,
+    onRecuperar: () -&gt; Unit,
+    onVolver: () -&gt; Unit,
+    onUsuarios: () -&gt; Unit,
+    onSalir: () -&gt; Unit,
+<span class="nc" id="L36">) {</span>
+<span class="nc" id="L37">    val usuario by SesionActual.usuario.collectAsState()</span>
+<span class="nc" id="L38">    Column(</span>
+<span class="nc" id="L39">        Modifier.fillMaxSize()</span>
+<span class="nc" id="L40">            .safeDrawingPadding()</span>
+<span class="nc" id="L41">            .imePadding()</span>
+<span class="nc" id="L42">            .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L43">            .padding(24.dp),</span>
+<span class="nc" id="L44">        verticalArrangement = Arrangement.spacedBy(12.dp),</span>
+    ) {
+<span class="nc bnc" id="L46" title="All 2 branches missed.">        if (modo != ModoCuenta.LOGIN)</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">            TextButton(onClick = onVolver, enabled = !estado.ocupado) { Text(&quot;← Volver&quot;) }</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if (modo == ModoCuenta.LOGIN)</span>
+<span class="nc" id="L49">            Image(</span>
+<span class="nc" id="L50">                painterResource(R.drawable.martini_chef_logo),</span>
+<span class="nc" id="L51">                &quot;MartiniChef&quot;,</span>
+<span class="nc" id="L52">                Modifier.size(110.dp),</span>
+            )
+<span class="nc" id="L54">        Text(</span>
+<span class="nc bnc" id="L55" title="All 4 branches missed.">            when (modo) {</span>
+<span class="nc" id="L56">                ModoCuenta.LOGIN -&gt; &quot;Tu cocina empieza aquí&quot;</span>
+<span class="nc" id="L57">                ModoCuenta.REGISTRO -&gt; &quot;Crear mi cuenta&quot;</span>
+<span class="nc" id="L58">                ModoCuenta.RECUPERAR -&gt; &quot;Recuperar contraseña&quot;</span>
+<span class="nc" id="L59">                ModoCuenta.PERFIL -&gt; &quot;Mis datos&quot;</span>
+            },
+<span class="nc" id="L61">            style = MaterialTheme.typography.headlineMedium,</span>
+        )
+<span class="nc bnc" id="L63" title="All 2 branches missed.">        if (modo == ModoCuenta.RECUPERAR)</span>
+<span class="nc" id="L64">            Text(</span>
+<span class="nc" id="L65">                &quot;Usa el código privado que recibiste al registrarte. Al recuperar tu cuenta se reemplaza por uno nuevo.&quot;</span>
+            )
+<span class="nc bnc" id="L67" title="All 8 branches missed.">        if (modo == ModoCuenta.PERFIL) Text(&quot;Rol: ${usuario?.rol?.name.orEmpty()}&quot;)</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (estado.codigoNuevo == null) {</span>
+<span class="nc bnc" id="L69" title="All 4 branches missed.">            if (modo == ModoCuenta.REGISTRO || modo == ModoCuenta.PERFIL)</span>
+<span class="nc" id="L70">                CampoCuenta(&quot;nombre&quot;, &quot;Nombre&quot;, estado.nombre, estado, onCambiar)</span>
+<span class="nc" id="L71">            CampoCuenta(</span>
+<span class="nc" id="L72">                &quot;email&quot;,</span>
+<span class="nc" id="L73">                &quot;Correo electrónico&quot;,</span>
+<span class="nc" id="L74">                estado.email,</span>
+<span class="nc" id="L75">                estado,</span>
+<span class="nc" id="L76">                onCambiar,</span>
+<span class="nc" id="L77">                tipo = KeyboardType.Email,</span>
+            )
+<span class="nc bnc" id="L79" title="All 4 branches missed.">            if (modo == ModoCuenta.REGISTRO || modo == ModoCuenta.PERFIL)</span>
+<span class="nc" id="L80">                CampoCuenta(</span>
+<span class="nc" id="L81">                    &quot;direccion&quot;,</span>
+<span class="nc" id="L82">                    &quot;Dirección (opcional)&quot;,</span>
+<span class="nc" id="L83">                    estado.direccion,</span>
+<span class="nc" id="L84">                    estado,</span>
+<span class="nc" id="L85">                    onCambiar,</span>
+                )
+<span class="nc bnc" id="L87" title="All 2 branches missed.">            if (modo == ModoCuenta.RECUPERAR)</span>
+<span class="nc" id="L88">                CampoCuenta(</span>
+<span class="nc" id="L89">                    &quot;codigo&quot;,</span>
+<span class="nc" id="L90">                    &quot;Código privado de recuperación&quot;,</span>
+<span class="nc" id="L91">                    estado.codigo,</span>
+<span class="nc" id="L92">                    estado,</span>
+<span class="nc" id="L93">                    onCambiar,</span>
+                )
+<span class="nc bnc" id="L95" title="All 2 branches missed.">            if (modo != ModoCuenta.PERFIL)</span>
+<span class="nc" id="L96">                CampoCuenta(</span>
+<span class="nc" id="L97">                    &quot;password&quot;,</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                    if (modo == ModoCuenta.RECUPERAR) &quot;Nueva contraseña&quot; else &quot;Contraseña&quot;,</span>
+<span class="nc" id="L99">                    estado.password,</span>
+<span class="nc" id="L100">                    estado,</span>
+<span class="nc" id="L101">                    onCambiar,</span>
+<span class="nc" id="L102">                    secreto = true,</span>
+                )
+<span class="nc bnc" id="L104" title="All 4 branches missed.">            if (modo == ModoCuenta.REGISTRO || modo == ModoCuenta.RECUPERAR)</span>
+<span class="nc" id="L105">                CampoCuenta(</span>
+<span class="nc" id="L106">                    &quot;confirmar&quot;,</span>
+<span class="nc" id="L107">                    &quot;Repite la contraseña&quot;,</span>
+<span class="nc" id="L108">                    estado.confirmar,</span>
+<span class="nc" id="L109">                    estado,</span>
+<span class="nc" id="L110">                    onCambiar,</span>
+<span class="nc" id="L111">                    secreto = true,</span>
+                )
+<span class="nc bnc" id="L113" title="All 2 branches missed.">            estado.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }</span>
+<span class="nc" id="L114">            Button(</span>
+<span class="nc" id="L115">                onClick = onEnviar,</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">                enabled = !estado.ocupado,</span>
+<span class="nc" id="L117">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L118">            ) {</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                if (estado.ocupado) {</span>
+<span class="nc" id="L120">                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)</span>
+<span class="nc" id="L121">                    Spacer(Modifier.width(8.dp))</span>
+                }
+<span class="nc" id="L123">                Text(</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">                    if (estado.ocupado) &quot;Procesando…&quot;</span>
+                    else
+<span class="nc bnc" id="L126" title="All 4 branches missed.">                        when (modo) {</span>
+<span class="nc" id="L127">                            ModoCuenta.LOGIN -&gt; &quot;Entrar a mi cocina&quot;</span>
+<span class="nc" id="L128">                            ModoCuenta.REGISTRO -&gt; &quot;Crear cuenta&quot;</span>
+<span class="nc" id="L129">                            ModoCuenta.RECUPERAR -&gt; &quot;Cambiar contraseña&quot;</span>
+<span class="nc" id="L130">                            ModoCuenta.PERFIL -&gt; &quot;Guardar cambios&quot;</span>
+                        }
+                )
+<span class="nc" id="L133">            }</span>
+        }
+<span class="nc bnc" id="L135" title="All 2 branches missed.">        estado.mensaje?.let { Text(it, color = MaterialTheme.colorScheme.primary) }</span>
+<span class="nc bnc" id="L136" title="All 2 branches missed.">        estado.codigoNuevo?.let { codigo -&gt;</span>
+<span class="nc" id="L137">            Card {</span>
+<span class="nc" id="L138">                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {</span>
+<span class="nc" id="L139">                    Text(&quot;Guarda tu código privado&quot;, style = MaterialTheme.typography.titleMedium)</span>
+<span class="nc" id="L140">                    SelectionContainer { Text(codigo) }</span>
+<span class="nc" id="L141">                    Text(&quot;Puedes mantener presionado el texto para copiarlo. No lo compartas.&quot;)</span>
+<span class="nc" id="L142">                }</span>
+<span class="nc" id="L143">            }</span>
+<span class="nc" id="L144">            Button(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {</span>
+<span class="nc" id="L145">                Text(&quot;Ya guardé mi código. Iniciar sesión&quot;)</span>
+<span class="nc" id="L146">            }</span>
+<span class="nc" id="L147">        }</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        if (modo == ModoCuenta.LOGIN) {</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">            TextButton(onClick = onRegistro, enabled = !estado.ocupado) { Text(&quot;Crear mi cuenta&quot;) }</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">            TextButton(onClick = onRecuperar, enabled = !estado.ocupado) {</span>
+<span class="nc" id="L151">                Text(&quot;Olvidé mi contraseña&quot;)</span>
+<span class="nc" id="L152">            }</span>
+        }
+<span class="nc bnc" id="L154" title="All 2 branches missed.">        if (modo == ModoCuenta.PERFIL) {</span>
+<span class="nc bnc" id="L155" title="All 4 branches missed.">            if (usuario?.rol == Rol.ADMINISTRADOR)</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">                OutlinedButton(onClick = onUsuarios, enabled = !estado.ocupado) {</span>
+<span class="nc" id="L157">                    Text(&quot;Administrar usuarios y roles&quot;)</span>
+<span class="nc" id="L158">                }</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">            OutlinedButton(onClick = onSalir, enabled = !estado.ocupado) { Text(&quot;Cerrar sesión&quot;) }</span>
+        }
+<span class="nc" id="L161">    }</span>
+<span class="nc" id="L162">}</span>
+
+@Composable
+private fun CampoCuenta(
+    clave: String,
+    etiqueta: String,
+    valor: String,
+    estado: CuentaState,
+    onCambiar: (String, String) -&gt; Unit,
+<span class="nc bnc" id="L171" title="All 2 branches missed.">    secreto: Boolean = false,</span>
+<span class="nc" id="L172">    tipo: KeyboardType = KeyboardType.Text,</span>
+<span class="nc bnc" id="L173" title="All 2 branches missed.">) {</span>
+<span class="nc" id="L174">    OutlinedTextField(</span>
+<span class="nc" id="L175">        value = valor,</span>
+<span class="nc bnc" id="L176" title="All 4 branches missed.">        onValueChange = { onCambiar(clave, it) },</span>
+<span class="nc" id="L177">        label = { Text(etiqueta) },</span>
+<span class="nc bnc" id="L178" title="All 2 branches missed.">        enabled = !estado.ocupado,</span>
+<span class="nc" id="L179">        singleLine = true,</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">        isError = estado.errores[clave] != null,</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">        supportingText = { estado.errores[clave]?.let { Text(it) } },</span>
+<span class="nc" id="L182">        trailingIcon = {</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">            if (estado.errores[clave] != null) Icon(Icons.Default.Error, &quot;Error en $etiqueta&quot;)</span>
+<span class="nc" id="L184">        },</span>
+        visualTransformation =
+<span class="nc bnc" id="L186" title="All 2 branches missed.">            if (secreto) PasswordVisualTransformation() else VisualTransformation.None,</span>
+        keyboardOptions =
+<span class="nc bnc" id="L188" title="All 2 branches missed.">            KeyboardOptions(keyboardType = if (secreto) KeyboardType.Password else tipo),</span>
+<span class="nc" id="L189">        modifier = Modifier.fillMaxWidth(),</span>
+    )
+<span class="nc" id="L191">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

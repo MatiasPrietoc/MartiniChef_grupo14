@@ -145,7 +145,7 @@ class RecetasRemotasViewModel(
             descripcion.length > 2000 ->
                 "La descripción admite hasta 2000 caracteres."
 
-            tiempo == null || tiempo !in 1..1440 ->
+            tiempo == null || tiempo !in 1..1440 ->  //*****************************
                 "El tiempo debe ser un número entre 1 y 1440 minutos."
 
             ingredientes.isEmpty() ->

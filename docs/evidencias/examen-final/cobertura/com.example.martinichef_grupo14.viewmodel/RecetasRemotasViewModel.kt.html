@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecetasRemotasViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.viewmodel</a> &gt; <span class="el_source">RecetasRemotasViewModel.kt</span></div><h1>RecetasRemotasViewModel.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.martinichef_grupo14.data.model.RecetaDto
+import com.example.martinichef_grupo14.data.model.RecetaRequestDto
+import com.example.martinichef_grupo14.repository.RecetasRemotasRepository
+import com.google.gson.Gson
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
+
+sealed interface RecetasRemotasUiState {
+    object Cargando : RecetasRemotasUiState
+
+<span class="fc" id="L21">    data class Exito(</span>
+<span class="pc" id="L22">        val recetas: List&lt;RecetaDto&gt;</span>
+    ) : RecetasRemotasUiState
+
+<span class="fc" id="L25">    data class Error(</span>
+<span class="pc" id="L26">        val mensaje: String</span>
+    ) : RecetasRemotasUiState
+}
+
+<span class="fc" id="L30">data class FormularioReceta(</span>
+<span class="fc" id="L31">    val id: Long? = null,</span>
+<span class="fc" id="L32">    val titulo: String = &quot;&quot;,</span>
+<span class="fc" id="L33">    val descripcion: String = &quot;&quot;,</span>
+<span class="fc" id="L34">    val tiempo: String = &quot;&quot;,</span>
+<span class="fc" id="L35">    val ingredientes: String = &quot;&quot;,</span>
+<span class="fc" id="L36">    val pasos: String = &quot;&quot;</span>
+<span class="fc" id="L37">)</span>
+
+<span class="fc" id="L39">data class GestionRecetasState(</span>
+<span class="fc" id="L40">    val formulario: FormularioReceta? = null,</span>
+<span class="fc" id="L41">    val pendienteEliminar: RecetaDto? = null,</span>
+<span class="fc" id="L42">    val ocupado: Boolean = false,</span>
+<span class="fc" id="L43">    val error: String? = null</span>
+<span class="fc" id="L44">)</span>
+
+<span class="pc" id="L46">class RecetasRemotasViewModel(</span>
+<span class="fc" id="L47">    private val repository: RecetasRemotasRepository =</span>
+<span class="nc" id="L48">        RecetasRemotasRepository()</span>
+<span class="pc" id="L49">) : ViewModel() {</span>
+
+    private val _uiState =
+<span class="fc" id="L52">        MutableStateFlow&lt;RecetasRemotasUiState&gt;(</span>
+<span class="fc" id="L53">            RecetasRemotasUiState.Cargando</span>
+        )
+
+<span class="fc" id="L56">    val uiState = _uiState.asStateFlow()</span>
+
+<span class="fc" id="L58">    private val _gestion = MutableStateFlow(GestionRecetasState())</span>
+
+<span class="fc" id="L60">    val gestion = _gestion.asStateFlow()</span>
+
+    private var solicitud: Job? = null
+
+<span class="fc" id="L64">    init {</span>
+<span class="fc" id="L65">        cargarRecetas()</span>
+<span class="fc" id="L66">    }</span>
+
+    fun cargarRecetas() {
+<span class="pc bpc" id="L69" title="5 of 8 branches missed.">        if (solicitud?.isActive == true || _gestion.value.ocupado) return</span>
+
+<span class="fc" id="L71">        solicitud = viewModelScope.launch {</span>
+<span class="fc" id="L72">            _uiState.value = RecetasRemotasUiState.Cargando</span>
+
+<span class="fc" id="L74">            try {</span>
+<span class="fc" id="L75">                _uiState.value =</span>
+<span class="fc" id="L76">                    RecetasRemotasUiState.Exito(repository.listar())</span>
+<span class="nc" id="L77">            } catch (error: CancellationException) {</span>
+<span class="nc" id="L78">                throw error</span>
+<span class="fc" id="L79">            } catch (error: Exception) {</span>
+<span class="fc" id="L80">                _uiState.value =</span>
+<span class="fc" id="L81">                    RecetasRemotasUiState.Error(mensajeError(error))</span>
+            }
+<span class="fc" id="L83">        }</span>
+<span class="fc" id="L84">    }</span>
+
+    fun nuevaReceta() {
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="fc" id="L89">        _gestion.value = GestionRecetasState(</span>
+<span class="fc" id="L90">            formulario = FormularioReceta()</span>
+        )
+<span class="fc" id="L92">    }</span>
+
+    fun editarReceta(receta: RecetaDto) {
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="fc" id="L97">        _gestion.value = GestionRecetasState(</span>
+<span class="fc" id="L98">            formulario = FormularioReceta(</span>
+<span class="fc" id="L99">                id = receta.id,</span>
+<span class="fc" id="L100">                titulo = receta.titulo,</span>
+<span class="fc" id="L101">                descripcion = receta.descripcion,</span>
+<span class="fc" id="L102">                tiempo = receta.tiempoMinutos.toString(),</span>
+<span class="fc" id="L103">                ingredientes = receta.ingredientes.joinToString(&quot;\n&quot;),</span>
+<span class="fc" id="L104">                pasos = receta.pasos.joinToString(&quot;\n&quot;)</span>
+            )
+        )
+<span class="fc" id="L107">    }</span>
+
+    fun cambiarFormulario(formulario: FormularioReceta) {
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="fc" id="L112">        _gestion.update {</span>
+<span class="fc" id="L113">            it.copy(formulario = formulario, error = null)</span>
+        }
+<span class="fc" id="L115">    }</span>
+
+    fun cerrarDialogo() {
+<span class="nc bnc" id="L118" title="All 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="nc" id="L120">        _gestion.value = GestionRecetasState()</span>
+<span class="nc" id="L121">    }</span>
+
+    fun guardarReceta() {
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        val formulario = _gestion.value.formulario ?: return</span>
+
+<span class="fc" id="L128">        val titulo = formulario.titulo.trim()</span>
+<span class="fc" id="L129">        val descripcion = formulario.descripcion.trim()</span>
+<span class="fc" id="L130">        val tiempo = formulario.tiempo.trim().toIntOrNull()</span>
+
+<span class="fc" id="L132">        val ingredientes = separarLineas(formulario.ingredientes)</span>
+<span class="fc" id="L133">        val pasos = separarLineas(formulario.pasos)</span>
+
+<span class="fc" id="L135">        val errorValidacion = when {</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">            titulo.isBlank() -&gt;</span>
+<span class="fc" id="L137">                &quot;Escribe el título.&quot;</span>
+
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">            titulo.length &gt; 120 -&gt;</span>
+<span class="nc" id="L140">                &quot;El título admite hasta 120 caracteres.&quot;</span>
+
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">            descripcion.isBlank() -&gt;</span>
+<span class="nc" id="L143">                &quot;Escribe la descripción.&quot;</span>
+
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">            descripcion.length &gt; 2000 -&gt;</span>
+<span class="nc" id="L146">                &quot;La descripción admite hasta 2000 caracteres.&quot;</span>
+
+<span class="pc bpc" id="L148" title="2 of 4 branches missed.">            tiempo == null || tiempo !in 1..1440 -&gt;  //*****************************</span>
+<span class="nc" id="L149">                &quot;El tiempo debe ser un número entre 1 y 1440 minutos.&quot;</span>
+
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">            ingredientes.isEmpty() -&gt;</span>
+<span class="nc" id="L152">                &quot;Agrega al menos un ingrediente.&quot;</span>
+
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">            ingredientes.size &gt; 100 ||</span>
+<span class="pc bpc" id="L155" title="2 of 4 branches missed.">                    ingredientes.any { it.length &gt; 500 } -&gt;</span>
+<span class="nc" id="L156">                &quot;Se permiten hasta 100 ingredientes de 500 caracteres cada uno.&quot;</span>
+
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">            pasos.isEmpty() -&gt;</span>
+<span class="nc" id="L159">                &quot;Agrega al menos un paso.&quot;</span>
+
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">            pasos.size &gt; 100 ||</span>
+<span class="pc bpc" id="L162" title="2 of 4 branches missed.">                    pasos.any { it.length &gt; 2000 } -&gt;</span>
+<span class="nc" id="L163">                &quot;Se permiten hasta 100 pasos de 2000 caracteres cada uno.&quot;</span>
+
+<span class="fc" id="L165">            else -&gt; null</span>
+        }
+
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        if (errorValidacion != null) {</span>
+<span class="fc" id="L169">            _gestion.update { it.copy(error = errorValidacion) }</span>
+<span class="fc" id="L170">            return</span>
+        }
+
+<span class="fc" id="L173">        val request = RecetaRequestDto(</span>
+<span class="fc" id="L174">            titulo = titulo,</span>
+<span class="fc" id="L175">            descripcion = descripcion,</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">            tiempoMinutos = requireNotNull(tiempo),</span>
+<span class="fc" id="L177">            ingredientes = ingredientes,</span>
+<span class="fc" id="L178">            pasos = pasos</span>
+        )
+
+<span class="fc" id="L181">        ejecutarCambio {</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">            if (formulario.id == null) {</span>
+<span class="fc" id="L183">                repository.crear(request)</span>
+            } else {
+<span class="fc" id="L185">                repository.actualizar(formulario.id, request)</span>
+            }
+<span class="fc" id="L187">        }</span>
+<span class="fc" id="L188">    }</span>
+
+    fun solicitarEliminar(receta: RecetaDto) {
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="fc" id="L193">        _gestion.value = GestionRecetasState(</span>
+<span class="fc" id="L194">            pendienteEliminar = receta</span>
+        )
+<span class="fc" id="L196">    }</span>
+
+    fun confirmarEliminar() {
+<span class="pc bpc" id="L199" title="1 of 2 branches missed.">        if (_gestion.value.ocupado) return</span>
+
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">        val receta = _gestion.value.pendienteEliminar ?: return</span>
+
+<span class="fc" id="L203">        ejecutarCambio {</span>
+<span class="fc" id="L204">            repository.eliminar(receta.id)</span>
+<span class="fc" id="L205">        }</span>
+<span class="fc" id="L206">    }</span>
+
+    private fun ejecutarCambio(
+        operacion: suspend () -&gt; Unit
+    ) {
+<span class="fc" id="L211">        _gestion.update { it.copy(ocupado = true, error = null) }</span>
+
+        // Evitamos que una consulta anterior sobrescriba el resultado nuevo.
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">        solicitud?.cancel()</span>
+<span class="fc" id="L215">        solicitud = null</span>
+
+<span class="fc" id="L217">        viewModelScope.launch {</span>
+<span class="fc" id="L218">            try {</span>
+<span class="fc" id="L219">                operacion()</span>
+
+<span class="fc" id="L221">                _gestion.value = GestionRecetasState()</span>
+<span class="fc" id="L222">                cargarRecetas()</span>
+<span class="nc" id="L223">            } catch (error: CancellationException) {</span>
+<span class="nc" id="L224">                throw error</span>
+<span class="nc" id="L225">            } catch (error: Exception) {</span>
+<span class="nc" id="L226">                _gestion.update {</span>
+<span class="nc" id="L227">                    it.copy(</span>
+<span class="nc" id="L228">                        ocupado = false,</span>
+<span class="nc" id="L229">                        error = mensajeError(error)</span>
+<span class="nc" id="L230">                    )</span>
+                }
+            }
+<span class="fc" id="L233">        }</span>
+<span class="fc" id="L234">    }</span>
+
+    private fun separarLineas(texto: String): List&lt;String&gt; {
+<span class="fc" id="L237">        return texto.lines()</span>
+<span class="fc" id="L238">            .map { it.trim() }</span>
+<span class="pc bpc" id="L239" title="1 of 2 branches missed.">            .filter { it.isNotEmpty() }</span>
+    }
+
+    private fun mensajeError(error: Exception): String {
+<span class="fc" id="L243">        return when (error) {</span>
+<span class="pc bpc" id="L244" title="1 of 2 branches missed.">            is IOException -&gt;</span>
+<span class="fc" id="L245">                &quot;No se pudo conectar con el servidor. &quot; +</span>
+                        &quot;Comprueba que Spring Boot y el túnel ADB estén funcionando.&quot;
+
+<span class="nc bnc" id="L248" title="All 2 branches missed.">            is HttpException -&gt; {</span>
+<span class="nc" id="L249">                val detalle = runCatching {</span>
+<span class="nc" id="L250">                    val contenido = error.response()</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">                        ?.errorBody()</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">                        ?.string()</span>
+
+<span class="nc" id="L254">                    Gson().fromJson(</span>
+<span class="nc" id="L255">                        contenido,</span>
+<span class="nc" id="L256">                        ErrorBackend::class.java</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">                    )?.mensaje</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">                }.getOrNull()</span>
+
+<span class="nc bnc" id="L260" title="All 2 branches missed.">                detalle ?: &quot;El servidor respondió con error HTTP ${error.code()}.&quot;</span>
+            }
+
+            else -&gt;
+<span class="nc" id="L264">                &quot;No se pudo completar la operación.&quot;</span>
+        }
+    }
+
+<span class="nc" id="L268">    private data class ErrorBackend(</span>
+<span class="nc" id="L269">        val mensaje: String? = null</span>
+<span class="nc" id="L270">    )</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

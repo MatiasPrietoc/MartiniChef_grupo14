@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SesionActual.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.data.remote</a> &gt; <span class="el_source">SesionActual.kt</span></div><h1>SesionActual.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.data.remote
+
+import com.example.martinichef_grupo14.data.model.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+// El token vive en memoria: al cerrar la aplicación se vuelve a iniciar sesión.
+// El backend comprueba su vigencia y lee el rol desde la base de datos.
+object SesionActual {
+<span class="fc" id="L10">    @Volatile</span>
+    var token: String? = null
+        private set
+
+<span class="fc" id="L14">    private val estado = MutableStateFlow&lt;CuentaDto?&gt;(null)</span>
+<span class="fc" id="L15">    val usuario = estado.asStateFlow()</span>
+
+    fun iniciar(acceso: AccesoCuenta) {
+<span class="fc" id="L18">        token = acceso.token</span>
+<span class="fc" id="L19">        estado.value = acceso.usuario</span>
+<span class="fc" id="L20">    }</span>
+
+    fun actualizar(cuenta: CuentaDto) {
+<span class="fc" id="L23">        estado.value = cuenta</span>
+<span class="fc" id="L24">    }</span>
+
+    fun cerrar() {
+<span class="fc" id="L27">        token = null</span>
+<span class="fc" id="L28">        estado.value = null</span>
+<span class="fc" id="L29">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

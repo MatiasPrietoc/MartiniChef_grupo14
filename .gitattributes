@@ -1,0 +1,7 @@
+
+*.pdf binary
+*.apk binary
+*.png binary
+*.jpg binary
+*.jks binary
+docs/evidencias/** -whitespace

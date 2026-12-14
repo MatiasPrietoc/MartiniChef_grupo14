@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AjustesViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.viewmodel</a> &gt; <span class="el_source">AjustesViewModel.kt</span></div><h1>AjustesViewModel.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.viewmodel
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.martinichef_grupo14.data.AjustesDataStore
+import com.example.martinichef_grupo14.model.PreferenciasApp
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.io.IOException
+
+<span class="pc" id="L13">class AjustesViewModel @JvmOverloads constructor(</span>
+    application: Application,
+<span class="fc" id="L15">    private val ajustesDataStore: AjustesDataStore =</span>
+<span class="nc" id="L16">        AjustesDataStore(application)</span>
+<span class="pc" id="L17">) : AndroidViewModel(application) {</span>
+
+    private val _preferencias =
+<span class="fc" id="L20">        MutableStateFlow&lt;PreferenciasApp?&gt;(null)</span>
+
+<span class="fc" id="L22">    val preferencias = _preferencias.asStateFlow()</span>
+
+<span class="fc" id="L24">    private val _error = MutableStateFlow&lt;String?&gt;(null)</span>
+<span class="fc" id="L25">    val error = _error.asStateFlow()</span>
+
+<span class="fc" id="L27">    init {</span>
+<span class="fc" id="L28">        viewModelScope.launch {</span>
+<span class="fc" id="L29">            try {</span>
+<span class="pc" id="L30">                ajustesDataStore.preferenciasFlow.collect { guardadas -&gt;</span>
+<span class="fc" id="L31">                    _preferencias.value = guardadas</span>
+<span class="fc" id="L32">                }</span>
+
+<span class="fc" id="L34">            } catch (e: IOException) {</span>
+<span class="fc" id="L35">                _error.value = &quot;No se pudieron recuperar los ajustes.&quot;</span>
+<span class="fc" id="L36">                _preferencias.value = PreferenciasApp()</span>
+            }
+<span class="fc" id="L38">        }</span>
+<span class="fc" id="L39">    }</span>
+
+    fun cambiarModoOscuro(activado: Boolean) {
+<span class="fc" id="L42">        viewModelScope.launch {</span>
+<span class="fc" id="L43">            _error.value = null</span>
+
+<span class="fc" id="L45">            try {</span>
+<span class="fc" id="L46">                ajustesDataStore.guardarModoOscuro(activado)</span>
+
+<span class="fc" id="L48">            } catch (e: IOException) {</span>
+<span class="fc" id="L49">                _error.value = &quot;No se pudo guardar el modo de apariencia.&quot;</span>
+            }
+<span class="fc" id="L51">        }</span>
+<span class="fc" id="L52">    }</span>
+
+    fun cambiarEscalaTexto(escala: Float) {
+<span class="fc" id="L55">        viewModelScope.launch {</span>
+<span class="fc" id="L56">            _error.value = null</span>
+
+<span class="fc" id="L58">            try {</span>
+<span class="fc" id="L59">                ajustesDataStore.guardarEscalaTexto(escala)</span>
+
+<span class="fc" id="L61">            } catch (e: IOException) {</span>
+<span class="fc" id="L62">                _error.value = &quot;No se pudo guardar el tamaño del texto.&quot;</span>
+            }
+<span class="fc" id="L64">        }</span>
+<span class="fc" id="L65">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

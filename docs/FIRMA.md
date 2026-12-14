@@ -1,66 +1,13 @@
-﻿# Firma reproducible de MartiniChef
+# Firma de la versión 2.0
 
-## Configuracion actual
+Gradle carga el archivo local `keystore.properties`. La configuración `entrega` se aplica a `release`.
+La llave privada se conserva fuera del repositorio público y se incluye en `Firma/martinichef_entrega.jks` del paquete privado de AVA.
 
-El proyecto utiliza `signingConfigs.entrega` en `app/build.gradle.kts`.
-Gradle lee el archivo local `keystore.properties`, situado junto a
-`settings.gradle.kts`. Ese archivo esta excluido de Git y del paquete
-porque contiene contrasenas.
+En Android Studio: Build → Generate Signed App Bundle or APK → APK → Choose existing → elegir la llave → completar contraseñas y alias → Next → release → Create.
 
-## Reproducir la firma desde los fuentes entregados
+También está disponible la configuración compartida **Generar APK firmada**.
+Salida: `app/build/outputs/apk/release/app-release.apk`; copia entregable: `app/release/app-release.apk`.
 
-1. Copiar `keystore.properties.example` como `keystore.properties` en Android.
-2. Completar localmente las dos contrasenas de la llave.
-3. Mantener la llave en la carpeta Firma del paquete o ajustar storeFile.
-4. Ejecutar desde la carpeta Android:
+Para reproducir la firma en otra máquina, usar `keystore.properties.example`, ajustar la ruta a la llave y completar las contraseñas localmente. Para ejecutar y probar el código basta la configuración debug; la llave release no es necesaria.
 
-```powershell
-.\gradlew.bat :app:assembleRelease
-```
-
-El ejemplo usa esta estructura de entrega:
-
-```text
-Android/
-Firma/martinichef_entrega.jks
-```
-
-```properties
-storeFile=../Firma/martinichef_entrega.jks
-storePassword=COMPLETAR_LOCALMENTE
-keyAlias=martinichef
-keyPassword=COMPLETAR_LOCALMENTE
-```
-
-Si se utiliza una ruta absoluta de Windows en el archivo de propiedades,
-se deben escapar los caracteres que lo requieran, por ejemplo C\:/ruta/llave.jks.
-
-La llave original se creo sin extension. La copia de entrega tiene extension
-`.jks` y exactamente los mismos bytes.
-
-## Archivos generados
-
-El resultado de Gradle se encuentra en:
-
-```text
-app/build/outputs/apk/release/app-release.apk
-```
-
-La copia conservada en el proyecto se encuentra en:
-
-```text
-app/release/app-release.apk
-```
-
-El paquete incluye ademas el APK firmado en su raiz.
-
-## Comprobacion realizada
-
-- Compilacion release completada desde Gradle.
-- Firma comprobada con apksigner verify --verbose --print-certs.
-- Firma v2 valida.
-- Certificado de Matias Prieto, pais CL.
-
-La salida original se encuentra en `evidencias/verificacion-firma.txt`.
-La instalacion y prueba funcional del APK release en telefono fisico
-sigue pendiente y no se presenta como realizada.
+La verificación de apksigner se adjunta en las evidencias actuales. Comprobar la firma no equivale a haber probado todos los recorridos en un teléfono físico.

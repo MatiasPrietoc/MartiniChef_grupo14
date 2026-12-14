@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HomeScreenExpandida.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">HomeScreenExpandida.kt</span></div><h1>HomeScreenExpandida.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun HomeScreenMediana(
+    contenido: @Composable () -&gt; Unit
+<span class="nc" id="L14">) {</span>
+<span class="nc" id="L15">    Row(</span>
+<span class="nc" id="L16">        modifier = Modifier</span>
+<span class="nc" id="L17">            .fillMaxSize()</span>
+<span class="nc" id="L18">            .safeDrawingPadding()</span>
+<span class="nc" id="L19">            .padding(16.dp),</span>
+<span class="nc" id="L20">        verticalAlignment = Alignment.CenterVertically</span>
+    ) {
+<span class="nc" id="L22">        Column(</span>
+<span class="nc" id="L23">            modifier = Modifier.width(160.dp),</span>
+<span class="nc" id="L24">            verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+        ) {
+<span class="nc" id="L26">            Text(</span>
+<span class="nc" id="L27">                text = &quot;MartiniChef&quot;,</span>
+<span class="nc" id="L28">                style = MaterialTheme.typography.headlineMedium</span>
+            )
+
+<span class="nc" id="L31">            Text(</span>
+<span class="nc" id="L32">                text = &quot;Bienvenido. Selecciona una opción para continuar.&quot;,</span>
+<span class="nc" id="L33">                style = MaterialTheme.typography.bodyLarge</span>
+            )
+<span class="nc" id="L35">        }</span>
+
+<span class="nc" id="L37">        Spacer(modifier = Modifier.width(16.dp))</span>
+
+<span class="nc" id="L39">        Box(</span>
+<span class="nc" id="L40">            modifier = Modifier</span>
+<span class="nc" id="L41">                .weight(1f)</span>
+<span class="nc" id="L42">                .fillMaxHeight()</span>
+        ) {
+<span class="nc" id="L44">            contenido()</span>
+<span class="nc" id="L45">        }</span>
+<span class="nc" id="L46">    }</span>
+<span class="nc" id="L47">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

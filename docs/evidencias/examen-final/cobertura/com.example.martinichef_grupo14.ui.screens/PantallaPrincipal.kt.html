@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PantallaPrincipal.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">PantallaPrincipal.kt</span></div><h1>PantallaPrincipal.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.example.martinichef_grupo14.data.UsuarioDataStore
+import com.example.martinichef_grupo14.model.PerfilGuardado
+import com.example.martinichef_grupo14.repository.RecetasRepository
+import com.example.martinichef_grupo14.ui.components.FotoReceta
+import com.example.martinichef_grupo14.ui.components.ImagenInteligente
+import com.example.martinichef_grupo14.ui.utils.obtenerWindowSizeClass
+import com.example.martinichef_grupo14.viewmodel.EstadoViewModel
+import com.example.martinichef_grupo14.viewmodel.PerfilViewModel
+import java.io.IOException
+
+<span class="nc bnc" id="L29" title="All 4 branches missed.">@Composable</span>
+fun PantallaPrincipal(
+<span class="nc bnc" id="L31" title="All 2 branches missed.">    modifier: Modifier = Modifier,</span>
+<span class="nc bnc" id="L32" title="All 2 branches missed.">    navController: NavController? = null,</span>
+<span class="nc" id="L33">    viewModel: EstadoViewModel = viewModel(),</span>
+<span class="nc" id="L34">    perfilViewModel: PerfilViewModel = viewModel()</span>
+<span class="nc bnc" id="L35" title="All 6 branches missed.">) {</span>
+<span class="nc" id="L36">    val estado by viewModel.activo.collectAsState()</span>
+<span class="nc" id="L37">    val mostrarMensaje by viewModel.mostrarMensaje.collectAsState()</span>
+<span class="nc" id="L38">    val guardando by viewModel.guardando.collectAsState()</span>
+<span class="nc" id="L39">    val error by viewModel.error.collectAsState()</span>
+<span class="nc" id="L40">    val imagenUri by perfilViewModel.imagenUri.collectAsState()</span>
+
+<span class="nc" id="L42">    val context = LocalContext.current.applicationContext</span>
+<span class="nc" id="L43">    val usuarioDataStore = remember(context) {</span>
+<span class="nc" id="L44">        UsuarioDataStore(context)</span>
+    }
+
+<span class="nc" id="L47">    var errorPerfil by remember {</span>
+<span class="nc" id="L48">        mutableStateOf&lt;String?&gt;(null)</span>
+    }
+
+    // Observa el perfil guardado, no los campos sin guardar del formulario.
+<span class="nc" id="L52">    val perfil by produceState&lt;PerfilGuardado?&gt;(</span>
+<span class="nc" id="L53">        initialValue = null,</span>
+<span class="nc" id="L54">        key1 = usuarioDataStore</span>
+<span class="nc" id="L55">    ) {</span>
+<span class="nc" id="L56">        try {</span>
+<span class="nc" id="L57">            usuarioDataStore.perfilFlow.collect {</span>
+<span class="nc" id="L58">                value = it</span>
+<span class="nc" id="L59">            }</span>
+<span class="nc" id="L60">        } catch (_: IOException) {</span>
+<span class="nc" id="L61">            errorPerfil = &quot;No se pudo recuperar tu nombre.&quot;</span>
+        }
+<span class="nc" id="L63">    }</span>
+
+<span class="nc bnc" id="L65" title="All 2 branches missed.">    val primerNombre = perfil?.nombre</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        ?.trim()</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        ?.split(Regex(&quot;\\s+&quot;))</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        ?.firstOrNull()</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">        .orEmpty()</span>
+
+<span class="nc" id="L71">    val recetaDestacada = remember {</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">        RecetasRepository.buscarPorId(3)</span>
+<span class="nc" id="L73">            ?: RecetasRepository.obtenerRecetas().firstOrNull()</span>
+    }
+
+<span class="nc" id="L76">    val tipoPantalla = obtenerWindowSizeClass().widthSizeClass</span>
+
+<span class="nc bnc" id="L78" title="All 2 branches missed.">    if (estado == null) {</span>
+<span class="nc" id="L79">        Box(</span>
+<span class="nc" id="L80">            modifier = modifier.fillMaxSize(),</span>
+<span class="nc" id="L81">            contentAlignment = Alignment.Center</span>
+        ) {
+<span class="nc" id="L83">            CircularProgressIndicator()</span>
+<span class="nc" id="L84">        }</span>
+<span class="nc" id="L85">        return</span>
+    }
+
+<span class="nc" id="L88">    val estaActivo = estado == true</span>
+<span class="nc" id="L89">    val colores = MaterialTheme.colorScheme</span>
+
+<span class="nc" id="L91">    val colorAnimado by animateColorAsState(</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        targetValue = if (estaActivo) {</span>
+<span class="nc" id="L93">            colores.primary</span>
+        } else {
+<span class="nc" id="L95">            colores.secondary</span>
+        },
+<span class="nc" id="L97">        animationSpec = tween(500),</span>
+<span class="nc" id="L98">        label = &quot;colorConsejos&quot;</span>
+    )
+
+<span class="nc" id="L101">    val contenido: @Composable () -&gt; Unit = {</span>
+<span class="nc" id="L102">        Column(</span>
+<span class="nc" id="L103">            modifier = modifier</span>
+<span class="nc" id="L104">                .fillMaxSize()</span>
+<span class="nc" id="L105">                .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L106">                .padding(24.dp),</span>
+<span class="nc" id="L107">            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L108">            verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+        ) {
+<span class="nc" id="L110">            Text(</span>
+<span class="nc" id="L111">                text = &quot;MI COCINA&quot;,</span>
+<span class="nc" id="L112">                style = MaterialTheme.typography.labelLarge,</span>
+<span class="nc" id="L113">                color = colores.primary</span>
+            )
+
+<span class="nc" id="L116">            ImagenInteligente(</span>
+<span class="nc" id="L117">                imagenUri = imagenUri</span>
+            )
+
+<span class="nc" id="L120">            Text(</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">                text = if (primerNombre.isBlank()) {</span>
+<span class="nc" id="L122">                    &quot;¡Bienvenido a tu cocina!&quot;</span>
+                } else {
+<span class="nc" id="L124">                    &quot;¡Hola, $primerNombre!&quot;</span>
+                },
+<span class="nc" id="L126">                style = MaterialTheme.typography.headlineMedium,</span>
+<span class="nc" id="L127">                textAlign = TextAlign.Center</span>
+            )
+
+<span class="nc" id="L130">            Text(</span>
+<span class="nc" id="L131">                text = &quot;¿Qué cocinamos hoy?&quot;,</span>
+<span class="nc" id="L132">                style = MaterialTheme.typography.titleLarge,</span>
+<span class="nc" id="L133">                textAlign = TextAlign.Center,</span>
+<span class="nc" id="L134">                color = colores.onSurfaceVariant</span>
+            )
+
+<span class="nc" id="L137">            TextButton(</span>
+<span class="nc" id="L138">                onClick = {</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                    navController?.navigate(&quot;perfil&quot;) {</span>
+<span class="nc" id="L140">                        launchSingleTop = true</span>
+<span class="nc" id="L141">                    }</span>
+<span class="nc" id="L142">                }</span>
+<span class="nc" id="L143">            ) {</span>
+<span class="nc" id="L144">                Text(</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">                    if (imagenUri == null) {</span>
+<span class="nc" id="L146">                        &quot;Agregar mi foto de perfil&quot;</span>
+                    } else {
+<span class="nc" id="L148">                        &quot;Cambiar mi foto de perfil&quot;</span>
+                    }
+                )
+<span class="nc" id="L151">            }</span>
+
+<span class="nc bnc" id="L153" title="All 2 branches missed.">            errorPerfil?.let {</span>
+<span class="nc" id="L154">                Text(</span>
+<span class="nc" id="L155">                    text = it,</span>
+<span class="nc" id="L156">                    color = colores.error</span>
+                )
+<span class="nc" id="L158">            }</span>
+
+<span class="nc bnc" id="L160" title="All 2 branches missed.">            recetaDestacada?.let { receta -&gt;</span>
+<span class="nc" id="L161">                ElevatedCard(</span>
+<span class="nc" id="L162">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L163">                ) {</span>
+<span class="nc" id="L164">                    Column(</span>
+<span class="nc" id="L165">                        modifier = Modifier.padding(20.dp),</span>
+<span class="nc" id="L166">                        verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                    ) {
+<span class="nc" id="L168">                        Text(</span>
+<span class="nc" id="L169">                            text = &quot;Nuestra propuesta de hoy&quot;,</span>
+<span class="nc" id="L170">                            style = MaterialTheme.typography.titleMedium,</span>
+<span class="nc" id="L171">                            color = colores.primary</span>
+                        )
+
+<span class="nc" id="L174">                        FotoReceta(receta = receta)</span>
+
+<span class="nc" id="L176">                        Text(</span>
+<span class="nc" id="L177">                            text = receta.titulo,</span>
+<span class="nc" id="L178">                            style = MaterialTheme.typography.headlineSmall</span>
+                        )
+
+<span class="nc" id="L181">                        Text(</span>
+<span class="nc" id="L182">                            text = receta.descripcion,</span>
+<span class="nc" id="L183">                            style = MaterialTheme.typography.bodyLarge</span>
+                        )
+
+<span class="nc" id="L186">                        Text(</span>
+<span class="nc" id="L187">                            text = &quot;${receta.tiempoMinutos} minutos de preparación&quot;,</span>
+<span class="nc" id="L188">                            style = MaterialTheme.typography.labelLarge,</span>
+<span class="nc" id="L189">                            color = colores.onSurfaceVariant</span>
+                        )
+
+<span class="nc" id="L192">                        Button(</span>
+<span class="nc" id="L193">                            onClick = {</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">                                navController?.navigate(</span>
+<span class="nc" id="L195">                                    &quot;detalle_receta/${receta.id}&quot;</span>
+                                ) {
+<span class="nc" id="L197">                                    launchSingleTop = true</span>
+<span class="nc" id="L198">                                }</span>
+<span class="nc" id="L199">                            },</span>
+<span class="nc" id="L200">                            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L201">                        ) {</span>
+<span class="nc" id="L202">                            Text(&quot;Quiero preparar esta receta&quot;)</span>
+<span class="nc" id="L203">                        }</span>
+<span class="nc" id="L204">                    }</span>
+<span class="nc" id="L205">                }</span>
+<span class="nc" id="L206">            }</span>
+
+<span class="nc" id="L208">            Text(</span>
+<span class="nc" id="L209">                text = &quot;Explora y aprende&quot;,</span>
+<span class="nc" id="L210">                style = MaterialTheme.typography.titleLarge,</span>
+<span class="nc" id="L211">                modifier = Modifier.fillMaxWidth()</span>
+            )
+
+<span class="nc" id="L214">            OutlinedButton(</span>
+<span class="nc" id="L215">                onClick = {</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">                    navController?.navigate(&quot;recetas&quot;) {</span>
+<span class="nc" id="L217">                        launchSingleTop = true</span>
+<span class="nc" id="L218">                    }</span>
+<span class="nc" id="L219">                },</span>
+<span class="nc" id="L220">                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L221">            ) {</span>
+<span class="nc" id="L222">                Text(&quot;Explorar todas las recetas&quot;)</span>
+<span class="nc" id="L223">            }</span>
+
+<span class="nc" id="L225">            OutlinedButton(</span>
+<span class="nc" id="L226">                onClick = {</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">                    navController?.navigate(&quot;aprender&quot;) {</span>
+<span class="nc" id="L228">                        launchSingleTop = true</span>
+<span class="nc" id="L229">                    }</span>
+<span class="nc" id="L230">                },</span>
+<span class="nc" id="L231">                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L232">            ) {</span>
+<span class="nc" id="L233">                Text(&quot;Aprender: videos y cursos&quot;)</span>
+<span class="nc" id="L234">            }</span>
+
+<span class="nc" id="L236">            HorizontalDivider()</span>
+
+<span class="nc" id="L238">            Text(</span>
+<span class="nc" id="L239">                text = &quot;Un consejo antes de comenzar&quot;,</span>
+<span class="nc" id="L240">                style = MaterialTheme.typography.titleLarge,</span>
+<span class="nc" id="L241">                modifier = Modifier.fillMaxWidth()</span>
+            )
+
+<span class="nc" id="L244">            Button(</span>
+<span class="nc" id="L245">                onClick = {</span>
+<span class="nc" id="L246">                    viewModel.alternarEstado()</span>
+<span class="nc" id="L247">                },</span>
+<span class="nc bnc" id="L248" title="All 2 branches missed.">                enabled = !guardando,</span>
+<span class="nc" id="L249">                colors = ButtonDefaults.buttonColors(</span>
+<span class="nc" id="L250">                    containerColor = colorAnimado,</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">                    contentColor = if (estaActivo) {</span>
+<span class="nc" id="L252">                        colores.onPrimary</span>
+                    } else {
+<span class="nc" id="L254">                        colores.onSecondary</span>
+                    }
+                ),
+<span class="nc" id="L257">                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L258">            ) {</span>
+<span class="nc" id="L259">                Text(</span>
+<span class="nc" id="L260">                    text = when {</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">                        guardando -&gt; &quot;Guardando...&quot;</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">                        estaActivo -&gt; &quot;Ocultar consejos de cocina&quot;</span>
+<span class="nc" id="L263">                        else -&gt; &quot;Mostrar consejos de cocina&quot;</span>
+                    }
+                )
+<span class="nc" id="L266">            }</span>
+
+<span class="nc" id="L268">            AnimatedVisibility(visible = estaActivo) {</span>
+<span class="nc" id="L269">                Card(</span>
+<span class="nc" id="L270">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L271">                ) {</span>
+<span class="nc" id="L272">                    Column(</span>
+<span class="nc" id="L273">                        modifier = Modifier.padding(20.dp),</span>
+<span class="nc" id="L274">                        verticalArrangement = Arrangement.spacedBy(10.dp)</span>
+                    ) {
+<span class="nc" id="L276">                        Text(</span>
+<span class="nc" id="L277">                            text = &quot;Prepara tu espacio&quot;,</span>
+<span class="nc" id="L278">                            style = MaterialTheme.typography.titleMedium</span>
+                        )
+
+<span class="nc" id="L281">                        Text(&quot;• Lee la receta completa antes de comenzar.&quot;)</span>
+<span class="nc" id="L282">                        Text(&quot;• Lava y mide los ingredientes.&quot;)</span>
+<span class="nc" id="L283">                        Text(&quot;• Reúne los utensilios que necesitarás.&quot;)</span>
+<span class="nc" id="L284">                        Text(&quot;• Mantén limpia y ordenada tu cocina.&quot;)</span>
+<span class="nc" id="L285">                    }</span>
+<span class="nc" id="L286">                }</span>
+<span class="nc" id="L287">            }</span>
+
+<span class="nc" id="L289">            AnimatedVisibility(visible = mostrarMensaje) {</span>
+<span class="nc" id="L290">                Text(</span>
+<span class="nc" id="L291">                    text = &quot;Tu preferencia quedó guardada&quot;,</span>
+<span class="nc" id="L292">                    color = colores.primary,</span>
+<span class="nc" id="L293">                    style = MaterialTheme.typography.bodyMedium</span>
+                )
+<span class="nc" id="L295">            }</span>
+
+<span class="nc bnc" id="L297" title="All 2 branches missed.">            error?.let {</span>
+<span class="nc" id="L298">                Text(</span>
+<span class="nc" id="L299">                    text = it,</span>
+<span class="nc" id="L300">                    color = colores.error</span>
+                )
+<span class="nc" id="L302">            }</span>
+
+<span class="nc" id="L304">            HorizontalDivider()</span>
+
+<span class="nc" id="L306">            Text(</span>
+<span class="nc" id="L307">                text = &quot;Tu espacio personal&quot;,</span>
+<span class="nc" id="L308">                style = MaterialTheme.typography.titleLarge,</span>
+<span class="nc" id="L309">                modifier = Modifier.fillMaxWidth()</span>
+            )
+
+<span class="nc" id="L312">            OutlinedButton(</span>
+<span class="nc" id="L313">                onClick = {</span>
+<span class="nc bnc" id="L314" title="All 2 branches missed.">                    navController?.navigate(&quot;resumen&quot;) {</span>
+<span class="nc" id="L315">                        launchSingleTop = true</span>
+<span class="nc" id="L316">                    }</span>
+<span class="nc" id="L317">                },</span>
+<span class="nc" id="L318">                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L319">            ) {</span>
+<span class="nc" id="L320">                Text(&quot;Mis datos&quot;)</span>
+<span class="nc" id="L321">            }</span>
+
+<span class="nc" id="L323">            TextButton(</span>
+<span class="nc" id="L324">                onClick = {</span>
+<span class="nc bnc" id="L325" title="All 2 branches missed.">                    navController?.navigate(&quot;settings&quot;) {</span>
+<span class="nc" id="L326">                        launchSingleTop = true</span>
+<span class="nc" id="L327">                    }</span>
+<span class="nc" id="L328">                },</span>
+<span class="nc" id="L329">                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L330">            ) {</span>
+<span class="nc" id="L331">                Text(&quot;Personalizar apariencia&quot;)</span>
+<span class="nc" id="L332">            }</span>
+
+<span class="nc" id="L334">            Text(</span>
+<span class="nc" id="L335">                text = &quot;MartiniChef · Aprende, prepara y disfruta&quot;,</span>
+<span class="nc" id="L336">                style = MaterialTheme.typography.labelMedium,</span>
+<span class="nc" id="L337">                color = colores.onSurfaceVariant,</span>
+<span class="nc" id="L338">                textAlign = TextAlign.Center</span>
+            )
+<span class="nc" id="L340">        }</span>
+<span class="nc" id="L341">    }</span>
+
+<span class="nc" id="L343">    when (tipoPantalla) {</span>
+<span class="nc bnc" id="L344" title="All 2 branches missed.">        WindowWidthSizeClass.Compact -&gt;</span>
+<span class="nc" id="L345">            HomeScreenCompacta(contenido = contenido)</span>
+
+<span class="nc bnc" id="L347" title="All 2 branches missed.">        WindowWidthSizeClass.Medium -&gt;</span>
+<span class="nc" id="L348">            HomeScreenMediana(contenido = contenido)</span>
+
+<span class="nc bnc" id="L350" title="All 2 branches missed.">        WindowWidthSizeClass.Expanded -&gt;</span>
+<span class="nc" id="L351">            HomeScreenExpandida(contenido = contenido)</span>
+
+        else -&gt;
+<span class="nc" id="L354">            HomeScreenCompacta(contenido = contenido)</span>
+    }
+<span class="nc" id="L356">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

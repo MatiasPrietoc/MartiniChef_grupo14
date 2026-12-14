@@ -1,0 +1,109 @@
+[
+  {
+    "prueba": "Ingreso ADMINISTRADOR",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Ingreso LECTOR",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Ingreso COCINERO",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Ingreso MODERADOR",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Listado de usuarios administrador",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Consulta lector",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Lector no puede crear",
+    "esperado": 403,
+    "obtenido": 403,
+    "correcto": true
+  },
+  {
+    "prueba": "Cocinero crea",
+    "esperado": 201,
+    "obtenido": 201,
+    "correcto": true
+  },
+  {
+    "prueba": "Cocinero edita receta propia",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Cocinero no elimina",
+    "esperado": 403,
+    "obtenido": 403,
+    "correcto": true
+  },
+  {
+    "prueba": "Moderador elimina",
+    "esperado": 204,
+    "obtenido": 204,
+    "correcto": true
+  },
+  {
+    "prueba": "Receta eliminada no existe",
+    "esperado": 404,
+    "obtenido": 404,
+    "correcto": true
+  },
+  {
+    "prueba": "Cierre de sesión ADMINISTRADOR",
+    "esperado": 204,
+    "obtenido": 204,
+    "correcto": true
+  },
+  {
+    "prueba": "Cierre de sesión LECTOR",
+    "esperado": 204,
+    "obtenido": 204,
+    "correcto": true
+  },
+  {
+    "prueba": "Cierre de sesión COCINERO",
+    "esperado": 204,
+    "obtenido": 204,
+    "correcto": true
+  },
+  {
+    "prueba": "Cierre de sesión MODERADOR",
+    "esperado": 204,
+    "obtenido": 204,
+    "correcto": true
+  },
+  {
+    "prueba": "API pública JSONPlaceholder",
+    "esperado": 200,
+    "obtenido": 200,
+    "correcto": true
+  },
+  {
+    "prueba": "Publicaciones externas recibidas",
+    "cantidad": 100,
+    "correcto": true
+  }
+]

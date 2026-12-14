@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AprenderScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">AprenderScreen.kt</span></div><h1>AprenderScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.martinichef_grupo14.model.ContenidoAprendizaje
+import com.example.martinichef_grupo14.model.TipoContenido
+
+@Composable
+fun AprenderScreen(
+    contenidos: List&lt;ContenidoAprendizaje&gt;,
+    onVerContenido: (Int) -&gt; Unit,
+    onVolverInicio: () -&gt; Unit,
+    onVerPublicaciones: () -&gt; Unit
+<span class="nc" id="L24">) {</span>
+<span class="nc" id="L25">    var filtro by rememberSaveable {</span>
+<span class="nc" id="L26">        mutableStateOf(&quot;Todos&quot;)</span>
+    }
+
+<span class="nc" id="L29">    val contenidosVisibles = contenidos.filter { contenido -&gt;</span>
+<span class="nc" id="L30">        when (filtro) {</span>
+<span class="nc bnc" id="L31" title="All 4 branches missed.">            &quot;Videos&quot; -&gt; contenido.tipo == TipoContenido.VIDEO</span>
+<span class="nc bnc" id="L32" title="All 4 branches missed.">            &quot;Cursos&quot; -&gt; contenido.tipo == TipoContenido.CURSO</span>
+<span class="nc" id="L33">            else -&gt; true</span>
+<span class="nc" id="L34">        }</span>
+    }
+
+<span class="nc" id="L37">    Column(</span>
+<span class="nc" id="L38">        modifier = Modifier.fillMaxSize()</span>
+    ) {
+<span class="nc" id="L40">        TextButton(</span>
+<span class="nc" id="L41">            onClick = onVolverInicio,</span>
+<span class="nc" id="L42">            modifier = Modifier.padding(</span>
+<span class="nc" id="L43">                horizontal = 16.dp,</span>
+<span class="nc" id="L44">                vertical = 8.dp</span>
+            )
+<span class="nc" id="L46">        ) {</span>
+<span class="nc" id="L47">            Text(&quot;← Volver al inicio&quot;)</span>
+<span class="nc" id="L48">        }</span>
+
+<span class="nc" id="L50">        HorizontalDivider()</span>
+
+<span class="nc" id="L52">        LazyColumn(</span>
+<span class="nc" id="L53">            modifier = Modifier</span>
+<span class="nc" id="L54">                .weight(1f)</span>
+<span class="nc" id="L55">                .fillMaxWidth(),</span>
+<span class="nc" id="L56">            contentPadding = PaddingValues(24.dp),</span>
+<span class="nc" id="L57">            verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+<span class="nc bnc" id="L58" title="All 4 branches missed.">        ) {</span>
+<span class="nc" id="L59">            item {</span>
+<span class="nc" id="L60">                Text(</span>
+<span class="nc" id="L61">                    text = &quot;Aprende con MartiniChef&quot;,</span>
+<span class="nc" id="L62">                    style = MaterialTheme.typography.headlineMedium</span>
+                )
+
+<span class="nc" id="L65">                Spacer(Modifier.height(8.dp))</span>
+
+<span class="nc" id="L67">                Text(</span>
+<span class="nc" id="L68">                    text = &quot;Descubre ideas y técnicas para comenzar a cocinar.&quot;,</span>
+<span class="nc" id="L69">                    style = MaterialTheme.typography.bodyLarge</span>
+                )
+
+<span class="nc" id="L72">                Spacer(Modifier.height(8.dp))</span>
+
+<span class="nc" id="L74">                Text(</span>
+<span class="nc" id="L75">                    text = &quot;Guías de videos y cursos simulados&quot;,</span>
+<span class="nc" id="L76">                    style = MaterialTheme.typography.labelMedium,</span>
+<span class="nc" id="L77">                    color = MaterialTheme.colorScheme.onSurfaceVariant</span>
+                )
+
+<span class="nc" id="L80">                Spacer(Modifier.height(12.dp))</span>
+
+<span class="nc" id="L82">                OutlinedButton(</span>
+<span class="nc" id="L83">                    onClick = onVerPublicaciones,</span>
+<span class="nc" id="L84">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L85">                ) {</span>
+<span class="nc" id="L86">                    Text(&quot;Publicaciones de práctica&quot;)</span>
+<span class="nc" id="L87">                }</span>
+
+<span class="nc" id="L89">                Spacer(Modifier.height(16.dp))</span>
+
+<span class="nc" id="L91">                Row(</span>
+<span class="nc" id="L92">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L93">                    horizontalArrangement = Arrangement.spacedBy(8.dp)</span>
+                ) {
+<span class="nc" id="L95">                    listOf(&quot;Todos&quot;, &quot;Videos&quot;, &quot;Cursos&quot;).forEach { opcion -&gt;</span>
+<span class="nc" id="L96">                        FilterChip(</span>
+<span class="nc" id="L97">                            selected = filtro == opcion,</span>
+<span class="nc" id="L98">                            onClick = {</span>
+<span class="nc" id="L99">                                filtro = opcion</span>
+<span class="nc" id="L100">                            },</span>
+<span class="nc" id="L101">                            label = {</span>
+<span class="nc" id="L102">                                Text(opcion)</span>
+<span class="nc" id="L103">                            },</span>
+<span class="nc" id="L104">                            modifier = Modifier.weight(1f)</span>
+                        )
+<span class="nc" id="L106">                    }</span>
+<span class="nc" id="L107">                }</span>
+<span class="nc" id="L108">            }</span>
+
+<span class="nc" id="L110">            items(</span>
+<span class="nc" id="L111">                items = contenidosVisibles,</span>
+<span class="nc" id="L112">                key = { it.id }</span>
+            ) { contenido -&gt;
+<span class="nc" id="L114">                val esVideo = contenido.tipo == TipoContenido.VIDEO</span>
+
+<span class="nc" id="L116">                ElevatedCard(</span>
+<span class="nc" id="L117">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L118">                ) {</span>
+<span class="nc" id="L119">                    Column(</span>
+<span class="nc" id="L120">                        modifier = Modifier.padding(20.dp),</span>
+<span class="nc" id="L121">                        verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                    ) {
+<span class="nc" id="L123">                        Row(</span>
+<span class="nc" id="L124">                            verticalAlignment = Alignment.CenterVertically,</span>
+<span class="nc" id="L125">                            horizontalArrangement = Arrangement.spacedBy(8.dp)</span>
+                        ) {
+<span class="nc" id="L127">                            Icon(</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">                                imageVector = if (esVideo) {</span>
+<span class="nc" id="L129">                                    Icons.Default.PlayCircle</span>
+                                } else {
+<span class="nc" id="L131">                                    Icons.Default.School</span>
+                                },
+<span class="nc" id="L133">                                contentDescription = null,</span>
+<span class="nc" id="L134">                                tint = MaterialTheme.colorScheme.primary</span>
+                            )
+
+<span class="nc" id="L137">                            Text(</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">                                text = if (esVideo) {</span>
+<span class="nc" id="L139">                                    &quot;Video simulado&quot;</span>
+                                } else {
+<span class="nc" id="L141">                                    &quot;Curso simulado&quot;</span>
+                                },
+<span class="nc" id="L143">                                style = MaterialTheme.typography.labelLarge,</span>
+<span class="nc" id="L144">                                color = MaterialTheme.colorScheme.primary</span>
+                            )
+<span class="nc" id="L146">                        }</span>
+
+<span class="nc" id="L148">                        Text(</span>
+<span class="nc" id="L149">                            text = contenido.titulo,</span>
+<span class="nc" id="L150">                            style = MaterialTheme.typography.titleLarge</span>
+                        )
+
+<span class="nc" id="L153">                        Text(</span>
+<span class="nc" id="L154">                            text = contenido.descripcion,</span>
+<span class="nc" id="L155">                            style = MaterialTheme.typography.bodyMedium</span>
+                        )
+
+<span class="nc" id="L158">                        Text(</span>
+                            text = &quot;Duración estimada: &quot; +
+<span class="nc" id="L160">                                    &quot;${contenido.duracionMinutos} minutos&quot;,</span>
+<span class="nc" id="L161">                            style = MaterialTheme.typography.labelLarge</span>
+                        )
+
+<span class="nc" id="L164">                        Button(</span>
+<span class="nc" id="L165">                            onClick = {</span>
+<span class="nc" id="L166">                                onVerContenido(contenido.id)</span>
+<span class="nc" id="L167">                            },</span>
+<span class="nc" id="L168">                            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L169">                        ) {</span>
+<span class="nc" id="L170">                            Text(</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">                                text = if (esVideo) {</span>
+<span class="nc" id="L172">                                    &quot;Ver guía del video&quot;</span>
+                                } else {
+<span class="nc" id="L174">                                    &quot;Ver lecciones&quot;</span>
+                                }
+                            )
+<span class="nc" id="L177">                        }</span>
+<span class="nc" id="L178">                    }</span>
+<span class="nc" id="L179">                }</span>
+<span class="nc" id="L180">            }</span>
+<span class="nc" id="L181">        }</span>
+<span class="nc" id="L182">    }</span>
+<span class="nc" id="L183">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

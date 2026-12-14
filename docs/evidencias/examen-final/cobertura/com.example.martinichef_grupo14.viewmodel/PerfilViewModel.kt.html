@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PerfilViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.viewmodel</a> &gt; <span class="el_source">PerfilViewModel.kt</span></div><h1>PerfilViewModel.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.viewmodel
+
+import android.app.Application
+import android.net.Uri
+import android.webkit.MimeTypeMap
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.martinichef_grupo14.data.PerfilDataStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+
+<span class="pc" id="L19">class PerfilViewModel @JvmOverloads constructor(</span>
+    application: Application,
+<span class="fc" id="L21">    private val perfilDataStore: PerfilDataStore =</span>
+<span class="nc" id="L22">        PerfilDataStore(application),</span>
+<span class="fc" id="L23">    private val ioDispatcher: kotlinx.coroutines.CoroutineDispatcher =</span>
+<span class="nc" id="L24">        Dispatchers.IO</span>
+<span class="pc" id="L25">) : AndroidViewModel(application) {</span>
+
+<span class="fc" id="L27">    private val contexto = application.applicationContext</span>
+
+<span class="fc" id="L29">    private val _imagenUri = MutableStateFlow&lt;Uri?&gt;(null)</span>
+<span class="fc" id="L30">    val imagenUri = _imagenUri.asStateFlow()</span>
+
+<span class="fc" id="L32">    private val _cargando = MutableStateFlow(true)</span>
+<span class="fc" id="L33">    val cargando = _cargando.asStateFlow()</span>
+
+<span class="fc" id="L35">    private val _guardando = MutableStateFlow(false)</span>
+<span class="fc" id="L36">    val guardando = _guardando.asStateFlow()</span>
+
+<span class="fc" id="L38">    private val _error = MutableStateFlow&lt;String?&gt;(null)</span>
+<span class="fc" id="L39">    val error = _error.asStateFlow()</span>
+
+<span class="fc" id="L41">    init {</span>
+<span class="fc" id="L42">        viewModelScope.launch {</span>
+<span class="fc" id="L43">            try {</span>
+<span class="fc" id="L44">                val fotoGuardada = withContext(ioDispatcher) {</span>
+<span class="fc" id="L45">                    val nombre =</span>
+<span class="fc" id="L46">                        perfilDataStore.archivoFotoFlow.first()</span>
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">                    if (nombre != null) {</span>
+<span class="fc" id="L49">                        val carpeta = File(</span>
+<span class="fc" id="L50">                            contexto.filesDir,</span>
+<span class="fc" id="L51">                            &quot;fotos_perfil&quot;</span>
+                        )
+
+<span class="fc" id="L54">                        val archivo = File(carpeta, nombre)</span>
+
+<span class="fc bfc" id="L56" title="All 2 branches covered.">                        if (archivo.exists()) {</span>
+<span class="fc" id="L57">                            Uri.fromFile(archivo)</span>
+                        } else {
+<span class="fc" id="L59">                            null</span>
+                        }
+                    } else {
+<span class="fc" id="L62">                        null</span>
+<span class="fc" id="L63">                    }</span>
+                }
+
+<span class="fc" id="L66">                _imagenUri.value = fotoGuardada</span>
+
+<span class="fc" id="L68">            } catch (e: IOException) {</span>
+<span class="fc" id="L69">                _error.value =</span>
+<span class="fc" id="L70">                    &quot;No se pudo recuperar la foto de perfil.&quot;</span>
+
+            } finally {
+<span class="fc" id="L73">                _cargando.value = false</span>
+            }
+<span class="fc" id="L75">        }</span>
+<span class="fc" id="L76">    }</span>
+
+    fun setImagenUri(uri: Uri?) {
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        if (uri == null) return</span>
+<span class="pc bpc" id="L80" title="2 of 4 branches missed.">        if (_cargando.value || _guardando.value) return</span>
+
+<span class="fc" id="L82">        _guardando.value = true</span>
+<span class="fc" id="L83">        _error.value = null</span>
+
+<span class="fc" id="L85">        viewModelScope.launch {</span>
+<span class="fc" id="L86">            try {</span>
+<span class="fc" id="L87">                val nuevaImagen = withContext(ioDispatcher) {</span>
+<span class="fc" id="L88">                    guardarCopia(uri)</span>
+                }
+
+<span class="fc" id="L91">                _imagenUri.value = nuevaImagen</span>
+
+<span class="fc" id="L93">            } catch (e: IOException) {</span>
+<span class="fc" id="L94">                _error.value =</span>
+<span class="fc" id="L95">                    &quot;No se pudo guardar la foto. Intenta nuevamente.&quot;</span>
+
+<span class="nc" id="L97">            } catch (e: SecurityException) {</span>
+<span class="nc" id="L98">                _error.value =</span>
+<span class="nc" id="L99">                    &quot;No se pudo acceder a la imagen seleccionada.&quot;</span>
+
+            } finally {
+<span class="fc" id="L102">                _guardando.value = false</span>
+            }
+<span class="fc" id="L104">        }</span>
+<span class="fc" id="L105">    }</span>
+
+<span class="fc" id="L107">    private suspend fun guardarCopia(uri: Uri): Uri {</span>
+<span class="fc" id="L108">        val carpeta = File(</span>
+<span class="fc" id="L109">            contexto.filesDir,</span>
+<span class="fc" id="L110">            &quot;fotos_perfil&quot;</span>
+        )
+
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">        if (!carpeta.exists() &amp;&amp; !carpeta.mkdirs()) {</span>
+<span class="nc" id="L114">            throw IOException(&quot;No se pudo crear la carpeta de fotos.&quot;)</span>
+        }
+
+<span class="fc" id="L117">        val tipo = contexto.contentResolver.getType(uri)</span>
+
+<span class="pc bpc" id="L119" title="2 of 4 branches missed.">        val extension = tipo?.let {</span>
+<span class="nc" id="L120">            MimeTypeMap.getSingleton()</span>
+<span class="nc" id="L121">                .getExtensionFromMimeType(it)</span>
+<span class="fc" id="L122">        } ?: &quot;jpg&quot;</span>
+
+<span class="fc" id="L124">        val nombreNuevo = &quot;foto_${UUID.randomUUID()}.$extension&quot;</span>
+<span class="fc" id="L125">        val archivoNuevo = File(carpeta, nombreNuevo)</span>
+
+<span class="fc" id="L127">        val nombreAnterior =</span>
+<span class="fc" id="L128">            perfilDataStore.archivoFotoFlow.first()</span>
+
+<span class="fc" id="L130">        var guardado = false</span>
+
+<span class="fc" id="L132">        try {</span>
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">            val entrada = contexto.contentResolver</span>
+<span class="fc" id="L134">                .openInputStream(uri)</span>
+<span class="nc" id="L135">                ?: throw IOException(&quot;No se pudo abrir la imagen.&quot;)</span>
+
+<span class="pc" id="L137">            entrada.use { origen -&gt;</span>
+<span class="pc" id="L138">                archivoNuevo.outputStream().use { destino -&gt;</span>
+<span class="fc" id="L139">                    origen.copyTo(destino)</span>
+<span class="fc" id="L140">                }</span>
+            }
+
+<span class="fc bfc" id="L143" title="All 2 branches covered.">            if (archivoNuevo.length() == 0L) {</span>
+<span class="fc" id="L144">                throw IOException(&quot;La imagen está vacía.&quot;)</span>
+            }
+
+<span class="fc" id="L147">            perfilDataStore.guardarNombreArchivo(nombreNuevo)</span>
+<span class="fc" id="L148">            guardado = true</span>
+
+<span class="pc bpc" id="L150" title="3 of 4 branches missed.">            if (nombreAnterior != null &amp;&amp; nombreAnterior != nombreNuevo) {</span>
+<span class="nc" id="L151">                runCatching {</span>
+<span class="nc" id="L152">                    File(carpeta, nombreAnterior).delete()</span>
+                }
+            }
+
+<span class="fc" id="L156">            return Uri.fromFile(archivoNuevo)</span>
+
+        } finally {
+<span class="pc bpc" id="L159" title="1 of 2 branches missed.">            if (!guardado) {</span>
+<span class="pc" id="L160">                runCatching {</span>
+<span class="fc" id="L161">                    archivoNuevo.delete()</span>
+                }
+            }
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

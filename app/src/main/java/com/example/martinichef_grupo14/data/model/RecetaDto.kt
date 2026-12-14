@@ -6,5 +6,6 @@ data class RecetaDto(
     val descripcion: String,
     val tiempoMinutos: Int,
     val ingredientes: List<String>,
-    val pasos: List<String>
+    val pasos: List<String>,
+    val propietarioId: Long? = null
 )

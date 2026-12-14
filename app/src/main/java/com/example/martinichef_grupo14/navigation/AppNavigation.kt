@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import com.example.martinichef_grupo14.data.UsuarioDataStore
+import com.example.martinichef_grupo14.data.remote.SesionActual
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,13 +32,26 @@ fun AppNavigation(
     val navController = rememberNavController()
 
     val estadoViewModel: EstadoViewModel = viewModel()
-    val usuarioViewModel: UsuarioViewModel = viewModel()
-    val loginViewModel: LoginViewModel = viewModel()
-    val perfilViewModel: PerfilViewModel = viewModel()
+    val cuentaViewModel: CuentaViewModel = viewModel()
+    val cuentaState by cuentaViewModel.uiState.collectAsState()
+    val cuentaActual by SesionActual.usuario.collectAsState()
+    val contexto = LocalContext.current
+    val perfilViewModel: PerfilViewModel = viewModel(key = "foto_${cuentaActual?.id ?: "dispositivo"}")
 
-    val loginState by loginViewModel.uiState.collectAsState()
     val entradaActual by navController.currentBackStackEntryAsState()
     val rutaActual = entradaActual?.destination?.route
+
+    LaunchedEffect(cuentaActual, rutaActual) {
+        val cuenta = cuentaActual
+        if (cuenta != null) {
+            UsuarioDataStore(contexto).guardarPerfil(cuenta.nombre, cuenta.email, cuenta.direccion)
+            if (rutaActual == "login") navController.navigate("pantalla_principal") {
+                popUpTo("login") { inclusive = true }; launchSingleTop = true
+            }
+        } else if (rutaActual != null && rutaActual !in listOf("intro", "login", "registro", "recuperar")) {
+            navController.navigate("login") { popUpTo(navController.graph.id) { inclusive = false }; launchSingleTop = true }
+        }
+    }
 
     val mostrarBarra = rutaActual in listOf(
         "pantalla_principal",
@@ -101,32 +118,23 @@ fun AppNavigation(
                 )
             }
 
-            composable("login") {
-                LoginScreen(
-                    email = loginState.email,
-                    password = loginState.password,
-                    error = loginState.error,
-                    cargando = loginState.cargando,
-                    onEmailChanged = {
-                        loginViewModel.onEmailChanged(it)
-                    },
-                    onPasswordChanged = {
-                        loginViewModel.onPasswordChanged(it)
-                    },
-                    onIngresar = {
-                        loginViewModel.ingresar {
-                            navController.navigate("pantalla_principal") {
-                                popUpTo("login") {
-                                    inclusive = true
-                                }
-                                launchSingleTop = true
-                            }
-                        }
-                    },
-                    onRegistro = {
-                        navController.navigate("registro")
-                    }
-                )
+            listOf("login" to ModoCuenta.LOGIN, "registro" to ModoCuenta.REGISTRO,
+                "recuperar" to ModoCuenta.RECUPERAR, "resumen" to ModoCuenta.PERFIL).forEach { (ruta, modo) ->
+                composable(ruta) {
+                    LaunchedEffect(ruta) { cuentaViewModel.preparar(modo) }
+                    CuentaScreen(modo, cuentaState, cuentaViewModel::cambiar,
+                        onEnviar = { cuentaViewModel.enviar(modo) },
+                        onLogin = { navController.navigate("login") { popUpTo("login") { inclusive = true } } },
+                        onRegistro = { navController.navigate("registro") },
+                        onRecuperar = { navController.navigate("recuperar") },
+                        onVolver = { navController.popBackStack() },
+                        onUsuarios = { navController.navigate("usuarios") }, onSalir = cuentaViewModel::salir)
+                }
+            }
+            composable("usuarios") {
+                LaunchedEffect(Unit) { cuentaViewModel.cargarUsuarios() }
+                UsuariosScreen(cuentaState, { navController.popBackStack() }, cuentaViewModel::cargarUsuarios,
+                    cuentaViewModel::cambiarRol)
             }
 
             composable("pantalla_principal") {
@@ -134,13 +142,6 @@ fun AppNavigation(
                     navController = navController,
                     viewModel = estadoViewModel,
                     perfilViewModel = perfilViewModel
-                )
-            }
-
-            composable("registro") {
-                RegistroScreen(
-                    navController = navController,
-                    viewModel = usuarioViewModel
                 )
             }
 
@@ -197,7 +198,8 @@ fun AppNavigation(
                     onCambiarFormulario = recetasViewModel::cambiarFormulario,
                     onGuardar = recetasViewModel::guardarReceta,
                     onConfirmarEliminar = recetasViewModel::confirmarEliminar,
-                    onCerrarDialogo = recetasViewModel::cerrarDialogo
+                    onCerrarDialogo = recetasViewModel::cerrarDialogo,
+                    usuario = cuentaActual
                 )
             }
 
@@ -253,17 +255,11 @@ fun AppNavigation(
                 )
             }
 
-            composable("resumen") {
-                ResumenScreen(
-                    navController = navController,
-                    viewModel = usuarioViewModel
-                )
-            }
-
             composable("settings") {
                 SettingsScreen(
                     navController = navController,
-                    viewModel = ajustesViewModel
+                    viewModel = ajustesViewModel,
+                    onCerrarSesion = cuentaViewModel::salir
                 )
             }
         }

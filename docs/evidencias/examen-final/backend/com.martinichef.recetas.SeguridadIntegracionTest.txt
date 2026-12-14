@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.martinichef.recetas.SeguridadIntegracionTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.54 s -- in com.martinichef.recetas.SeguridadIntegracionTest

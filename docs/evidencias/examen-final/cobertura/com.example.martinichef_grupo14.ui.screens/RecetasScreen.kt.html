@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecetasScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.martinichef_grupo14.ui.screens</a> &gt; <span class="el_source">RecetasScreen.kt</span></div><h1>RecetasScreen.kt</h1><pre class="source lang-java linenums">package com.example.martinichef_grupo14.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.martinichef_grupo14.model.Receta
+import com.example.martinichef_grupo14.ui.components.FotoReceta
+
+@Composable
+fun RecetasScreen(
+    recetas: List&lt;Receta&gt;,
+    onVerReceta: (Int) -&gt; Unit,
+    onVolverInicio: () -&gt; Unit,
+    onVerRecetasRemotas: () -&gt; Unit
+<span class="nc" id="L19">) {</span>
+<span class="nc" id="L20">    Column(</span>
+<span class="nc" id="L21">        modifier = Modifier.fillMaxSize()</span>
+    ) {
+<span class="nc" id="L23">        TextButton(</span>
+<span class="nc" id="L24">            onClick = onVolverInicio,</span>
+<span class="nc" id="L25">            modifier = Modifier.padding(</span>
+<span class="nc" id="L26">                horizontal = 16.dp,</span>
+<span class="nc" id="L27">                vertical = 8.dp</span>
+            )
+<span class="nc" id="L29">        ) {</span>
+<span class="nc" id="L30">            Text(&quot;← Volver al inicio&quot;)</span>
+<span class="nc" id="L31">        }</span>
+
+<span class="nc" id="L33">        HorizontalDivider()</span>
+
+<span class="nc" id="L35">        LazyColumn(</span>
+<span class="nc" id="L36">            modifier = Modifier</span>
+<span class="nc" id="L37">                .weight(1f)</span>
+<span class="nc" id="L38">                .fillMaxWidth(),</span>
+<span class="nc" id="L39">            contentPadding = PaddingValues(24.dp),</span>
+<span class="nc" id="L40">            verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+<span class="nc bnc" id="L41" title="All 4 branches missed.">        ) {</span>
+<span class="nc" id="L42">            item {</span>
+<span class="nc" id="L43">                Text(</span>
+<span class="nc" id="L44">                    text = &quot;Recetas de MartiniChef&quot;,</span>
+<span class="nc" id="L45">                    style = MaterialTheme.typography.headlineMedium</span>
+                )
+
+<span class="nc" id="L48">                Spacer(Modifier.height(8.dp))</span>
+
+<span class="nc" id="L50">                Text(</span>
+<span class="nc" id="L51">                    text = &quot;Encuentra tu próxima preparación.&quot;,</span>
+<span class="nc" id="L52">                    style = MaterialTheme.typography.bodyLarge,</span>
+<span class="nc" id="L53">                    color = MaterialTheme.colorScheme.onSurfaceVariant</span>
+                )
+<span class="nc" id="L55">                Spacer(Modifier.height(16.dp))</span>
+
+<span class="nc" id="L57">                OutlinedButton(</span>
+<span class="nc" id="L58">                    onClick = onVerRecetasRemotas,</span>
+<span class="nc" id="L59">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L60">                ) {</span>
+<span class="nc" id="L61">                    Text(&quot;Mis recetas del servidor&quot;)</span>
+<span class="nc" id="L62">                }</span>
+<span class="nc" id="L63">            }</span>
+
+<span class="nc" id="L65">            items(</span>
+<span class="nc" id="L66">                items = recetas,</span>
+<span class="nc" id="L67">                key = { it.id }</span>
+            ) { receta -&gt;
+<span class="nc" id="L69">                ElevatedCard(</span>
+<span class="nc" id="L70">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L71">                ) {</span>
+<span class="nc" id="L72">                    Column(</span>
+<span class="nc" id="L73">                        modifier = Modifier.padding(20.dp),</span>
+<span class="nc" id="L74">                        verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                    ) {
+<span class="nc" id="L76">                        FotoReceta(receta = receta)</span>
+
+<span class="nc" id="L78">                        Text(</span>
+<span class="nc" id="L79">                            text = receta.titulo,</span>
+<span class="nc" id="L80">                            style = MaterialTheme.typography.titleLarge</span>
+                        )
+
+<span class="nc" id="L83">                        Text(</span>
+<span class="nc" id="L84">                            text = receta.descripcion,</span>
+<span class="nc" id="L85">                            style = MaterialTheme.typography.bodyMedium</span>
+                        )
+
+<span class="nc" id="L88">                        Text(</span>
+<span class="nc" id="L89">                            text = &quot;Tiempo: ${receta.tiempoMinutos} minutos&quot;,</span>
+<span class="nc" id="L90">                            style = MaterialTheme.typography.labelLarge,</span>
+<span class="nc" id="L91">                            color = MaterialTheme.colorScheme.primary</span>
+                        )
+
+<span class="nc" id="L94">                        Button(</span>
+<span class="nc" id="L95">                            onClick = {</span>
+<span class="nc" id="L96">                                onVerReceta(receta.id)</span>
+<span class="nc" id="L97">                            },</span>
+<span class="nc" id="L98">                            modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L99">                        ) {</span>
+<span class="nc" id="L100">                            Text(&quot;Ver preparación&quot;)</span>
+<span class="nc" id="L101">                        }</span>
+<span class="nc" id="L102">                    }</span>
+<span class="nc" id="L103">                }</span>
+<span class="nc" id="L104">            }</span>
+<span class="nc" id="L105">        }</span>
+<span class="nc" id="L106">    }</span>
+<span class="nc" id="L107">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
