@@ -26,5 +26,5 @@
     "CLASS": 48.3
   },
   "apk_sha256": "5dc266f7ecc61e64a36ea5ffcd69e7a9cc9670389fe2f452b514bf76d8c4975d",
-  "prueba_dispositivo": "Pendiente: el emulador no completó el arranque en este entorno."
+  "prueba_dispositivo": "Pixel 9a original recuperado mediante arranque en frío. Instalación debug desde Android Studio y pantalla de acceso verificadas el 14-12-2026. Recorridos autenticados y recursos nativos pendientes."
 }

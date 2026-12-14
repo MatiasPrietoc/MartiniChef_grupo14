@@ -39,7 +39,7 @@ Ingresaron las cuatro cuentas iniciales. Se verificó consulta de recetas, creac
 
 ## Comprobaciones pendientes y alcance
 
-- El emulador Pixel 9a no completó el arranque: Android Studio indicó que no conectó dentro de cinco minutos. No se atribuye ese aviso a la app, que aún no se había ejecutado allí.
+- El Pixel 9a original se recuperó mediante arranque en frío, conservando sus datos. Android Studio instaló la versión debug y abrió MainActivity. La pantalla de acceso se comprobó visualmente, sin cierres registrados en AndroidRuntime. El túnel ADB al backend está activo. Evidencia: `Pixel_9a_MartiniChef_ejecutandose.png`.
 - Falta comprobar visualmente la instalación del APK release, cámara, galería y recorridos completos en un emulador operativo o teléfono físico. No se presentan estas comprobaciones como aprobadas.
 - La autenticación anterior de una cuenta local fue sustituida; sus clases y pruebas obsoletas se retiraron. Las cuentas se registran ahora en el backend. Las preferencias visuales y la caché siguen siendo locales.
 - El sistema es una demostración académica local mediante ADB; no un despliegue público de producción.
