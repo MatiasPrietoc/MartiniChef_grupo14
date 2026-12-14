@@ -105,5 +105,9 @@
     "prueba": "Publicaciones externas recibidas",
     "cantidad": 100,
     "correcto": true
+  },
+  {
+    "prueba": "Ingreso y listado de los cuatro roles desde IntelliJ con la base persistente reabierta",
+    "correcto": true
   }
 ]

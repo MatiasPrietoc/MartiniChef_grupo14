@@ -2,7 +2,7 @@
   "version": "2.0",
   "android_pruebas": 91,
   "android_fallos": 0,
-  "backend_pruebas": 12,
+  "backend_pruebas": 13,
   "backend_fallos": 0,
   "alcance_cobertura": [
     "viewmodel",

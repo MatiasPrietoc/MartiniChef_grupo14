@@ -3,7 +3,7 @@
 ## Resultados automáticos
 
 - Android: **91 pruebas unitarias, 0 fallos**.
-- Backend: **12 pruebas, 0 fallos**, incluyendo 11 pruebas HTTP de integración.
+- Backend: **13 pruebas, 0 fallos**, incluyendo 11 pruebas HTTP de integración.
 - Android: compilación debug y release, APK firmado y lintDebug completados sin errores.
 - Backend: compilación y empaquetado Maven completados.
 - Verificación de firma APK: esquema v2 válido, certificado de Matias Prieto.
